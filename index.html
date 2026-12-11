@@ -731,6 +731,33 @@ input.txt.bad{border-color:#d62828;background:#fff0ee}
 .howsteps b{display:block;font-family:var(--disp);font-weight:800;font-size:16px;line-height:1.1}
 .howsteps small{display:block;font-size:13px;opacity:.8;line-height:1.3;margin-top:2px}
 @media (max-height:700px){.howv video{width:min(44vw,150px)}.howsteps li{padding:5px 8px}.howsteps small{font-size:12px}}
+
+.avstage{display:flex;align-items:center;gap:12px;background:#ffffff22;border:2px solid var(--ink);border-radius:18px;padding:8px 12px;position:sticky;top:0;z-index:2;backdrop-filter:blur(4px)}
+.avstage .avbig{flex:none;background:var(--paper);border-radius:50%;border:2px solid var(--ink);width:140px;height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.avstage #pRand{flex:1}
+.avtabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 8px;padding-bottom:2px;scrollbar-width:none}
+.avtabs .avt{flex:none;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:99px;padding:7px 14px;font-weight:800;font-size:14px;font-family:var(--disp)}
+.avtabs .avt.on{background:var(--ink);color:var(--paper)}
+.avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.avgrid .opt{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:2px}
+.avgrid .opt.lk svg{opacity:.55;filter:grayscale(.3)}
+.avgrid .lki{position:absolute;right:4px;bottom:2px;font-size:16px}
+@media (max-height:700px){.avstage .avbig{width:100px;height:100px}.avstage .avbig svg{width:100px;height:100px}}
+.avgrid .opt{width:auto!important;height:auto!important;min-width:0}
+.avgrid .opt svg{width:78%!important;height:78%!important}
+#s-profile #pOk{margin-bottom:84px}
+#splash .splogo{width:min(56vw,240px);height:auto;filter:drop-shadow(0 10px 18px #0006);animation:spLogo .9s cubic-bezier(.3,1.6,.5,1) both}@keyframes spLogo{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.hwtxt{text-align:center;font-size:15px;line-height:1.4;margin:10px 4px}
+.hwdots{display:flex;justify-content:center;gap:6px;margin:6px 0}.hwdots i{width:8px;height:8px;border-radius:50%;background:#0003}.hwdots i.on{background:var(--ink);width:22px;border-radius:5px}
+.hwnav{display:flex;gap:8px}.hwnav .btn.alt{flex:0 0 64px}.hwnav .btn.go{flex:1}
+.hwskip{display:block;margin:6px auto 0;background:none;border:0;color:inherit;opacity:.6;font-weight:700;text-decoration:underline}
+.hw2{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 0}.hwal{display:flex;flex-direction:column;align-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:10px 16px}.hwal b{font-size:30px;font-family:var(--disp);color:#1d8a3a}.hvs{font-family:var(--disp);font-size:22px}
+.hw3{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;background:var(--paper);border:2px solid var(--ink);border-radius:18px}.hw3 img{width:86px;height:86px}.hw3b{text-align:center}.hw3b b{display:block;font-size:22px;font-family:var(--disp)}
+.hw3r{display:flex;gap:8px;width:100%}.hbtn{flex:1;text-align:center;border:2px solid var(--ink);border-radius:14px;padding:10px;font-weight:800;background:#fff}.hbtn.go{flex:1.8;background:#36C45A;color:#fff;animation:hwp 1.2s ease-in-out infinite}@keyframes hwp{50%{transform:scale(1.05)}}
+.hw4{display:flex;flex-direction:column;gap:10px;padding:12px 0}.hw4r{display:flex;justify-content:center;gap:10px}.hw4r span{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:800}
+.hw5{font-size:90px;text-align:center;padding:10px 0;animation:hwp 1.4s ease-in-out infinite}
+#ctiles>.ctile:last-child:nth-child(even){grid-column:1/-1}
+#ctiles>.ctile:last-child:nth-child(even) .stackbox,#ctiles>.ctile:last-child:nth-child(even) .scenebox{max-height:150px}
 </style>
 <link rel="icon" type="image/png" href="img/icon-180.png"><link rel="apple-touch-icon" href="img/icon-180.png"><meta name="theme-color" content="#C93B28">
 </head>
@@ -1093,10 +1120,10 @@ Object.assign(VC.items,{
  const PIC=(id)=>`<image href="img/pz/${id}.webp" x="10" y="10" width="180" height="180"/>`;
  PZ.base=(o,b)=>`<rect width="200" height="200" fill="#efe2cc"/><circle cx="100" cy="100" r="99" fill="url(#gBoard)"/><path d="M8 72q92-12 184 0M4 112q96-8 192 0M14 152q86-6 172 0" stroke="#4a2a10" stroke-opacity=".18" stroke-width="1.6" fill="none"/><ellipse cx="101" cy="104" rx="86" ry="85" fill="#3a1d08" opacity=".35"/><image href="img/pz/base.webp" x="13" y="13" width="174" height="174"/>${b}`;
  const T={pep:[16,8,7,60],sucuk:[15,8,37,58],mantar:[17,7,11,58],zeytin:[13,9,17,62],biber:[18,7,23,58],sogan:[17,7,29,58],misir:[13,9,31,62],feslegen:[16,7,41,56],aci:[12,9,43,60],ananas:[13,7,59,56],hamsi:[24,5,61,52],roka:[20,8,71,60],kapya:[18,7,73,58],ton:[15,8,79,58],ekstra:[17,10,47,62]};
- Object.entries(T).forEach(([id,[sz,n,seed,r]])=>{ PZ.items[id]={L:"f",d:()=>`<g filter="url(#fSoft)">${cp(PI(id,sz),ringPts(n,seed,r))}</g>`,icon:()=>PIC(id)}; });
- const R=rnd(91), blobs=[...Array(11)].map((_,i)=>{ const a=i/11*6.283+R(), rr=10+R()*46; return [100+Math.cos(a)*rr,100+Math.sin(a)*rr,7+R()*4,R()*360]; });
+ Object.entries(T).forEach(([id,[sz,n,seed,r]])=>{ sz=Math.round(sz*1.35); PZ.items[id]={L:"f",d:()=>`<g filter="url(#fSoft)">${cp(PI(id,sz),ringPts(n,seed,r))}</g>`,icon:()=>PIC(id)}; });
+ const R=rnd(91), blobs=[...Array(18)].map((_,i)=>{ const a=i/18*6.283*2+R(), rr=8+R()*58; return [100+Math.cos(a)*rr,100+Math.sin(a)*rr,7+R()*4,R()*360]; });
  const mozBlob=`<path d="M-12-4q3-9 12-8 11-3 13 6 6 9-3 14-9 7-17 1-10-4-5-13z" fill="url(#gMoz)"/><ellipse cx="-3" cy="-3" rx="5" ry="2.5" fill="#fff" opacity=".85"/><circle cx="5" cy="4" r="1.6" fill="#d99a3c" opacity=".55"/>`;
- PZ.items.moz={L:"f",d:()=>`<g filter="url(#fMelt)">${cp(mozBlob,blobs.map(([x,y,s,r])=>[x,y,s/11,r]))}<g transform="translate(100 100) scale(.9)">${mozBlob}</g></g>`,icon:()=>`<g transform="translate(100 100) scale(6)">${mozBlob}</g>`};
+ PZ.items.moz={L:"f",d:()=>`<g filter="url(#fMelt)">${cp(mozBlob,blobs.map(([x,y,s,r])=>[x,y,s/5.2,r]))}<g transform="translate(100 100) scale(1.8)">${mozBlob}</g></g>`,icon:()=>`<g transform="translate(100 100) scale(6)">${mozBlob}</g>`};
  /* ---- ARABA ---- */
  const CK=196/1472, CX=2, CH=196*280/1000;
  const cy=o=>o.has("teker")?107.4:110.6;
@@ -1143,7 +1170,7 @@ SCENES.hero=HERO;
 "use strict";
 /* ============ veri ============ */
 const CATS = {
- burger:{ready:true,n:"Burger",e:"🍔",t:"Ultimate Burger",hint:"malzeme",img:"bunTop",
+ burger:{ready:true,n:"Burger",e:"🍔",t:"Hayalindeki burger",hint:"malzeme",img:"bunTop",
   lots:[{id:"potato",n:"Patates ekmeği",p:6,f:"bunTop",fx:"potato",grp:"bun"},{id:"brioche",n:"Brioche ekmek",p:5,f:"bunTop",grp:"bun"},
    {id:"dbl",n:"Çift smash köfte",p:7,f:"patty",mult:2,grp:"pat"},{id:"tri",n:"Üçlü smash köfte",p:11,f:"patty",mult:3,grp:"pat"},
    {id:"cheese",n:"Cheddar peyniri",p:7,f:"cheese"},{id:"bacon",n:"Çıtır pastırma",p:8,f:"bacon"},{id:"egg",n:"Sahanda yumurta",p:6,f:"egg"},
@@ -1620,7 +1647,7 @@ const EBG={
 function esceneSVG(catKey,owned,fresh){
   const C=CATS[catKey], T=EPOS[catKey], B=EBASEP[catKey], X=EXTRA[catKey]||{}, f=new Set(fresh||[]);
   let s=EBG[C.bg]||"", back="", front="";
-  C.lots.forEach((l,i)=>{ if(!owned.includes(l.id)) return; const [x,y,z0,t]=T[i%T.length], z=z0*1.18, ex=X[i]||{};
+  C.lots.forEach((l,i)=>{ if(!owned.includes(l.id)) return; const [x,y,z0,t]=T[i%T.length], z=z0*1.38, ex=X[i]||{};
     const sh=t==="g"?`<ellipse cx="${x}" cy="${y+z*.44}" rx="${z*.38}" ry="${z*.09}" fill="#000" opacity=".25"/>`:"";
     const img=`<g class="si${f.has(l.id)?" pop":""}" data-id="${l.id}">${ex.b||""}${sh}<image href="img/e/${l.e}.webp" x="${x-z/2}" y="${y-z/2}" width="${z}" height="${z}"${l.junk?' style="filter:saturate(.7)"':""}/></g>`;
     if(t==="s") back+=img; else front+=img; });
@@ -2777,9 +2804,17 @@ function renderProfile(){
   <button class="btn go" id="pOk">${t("ok")}</button>`;
   const B=$("pBody");
   if(PTAB==="look"){
-    B.innerHTML=`<button class="btn sun" id="pRand" style="margin:2px 0 6px">🎲 ${t("shuffle")}</button>`+OPT.map(([k,l])=>`<div class="optl">${IT(l)}</div><div class="optrow">${Array.from({length:AVN[k]},(_,i)=>`<button class="opt${me.av[k]===i?" on":""}" data-k="${k}" data-i="${i}">${avatarSVG(Object.assign({},me.av,{[k]:i}),44)}</button>`).join("")}</div>`).join("");
-    $("pRand").onclick=()=>{ me.av=rndAv(); saveAv(); renderProfile(); sfx("vote"); };
-    B.onclick=e=>{ const b=e.target.closest(".opt"); if(!b) return; me.av[b.dataset.k]=+b.dataset.i; saveAv(); renderProfile(); sfx("vote"); const pb=document.querySelector("#pBig svg,#pBig"); if(pb&&pb.animate) pb.animate([{transform:"scale(1)"},{transform:"scale(1.12) rotate(-4deg)"},{transform:"scale(1)"}],{duration:320,easing:"cubic-bezier(.3,1.6,.5,1)"}); };
+    const AVK=window.AVK||"s";
+    B.innerHTML=`<div class="avstage"><div class="avbig">${avatarSVG(me.av,140)}</div><button class="btn sun" id="pRand">🎲 ${t("shuffle")}</button></div>
+    <div class="avtabs">${OPT.map(([k,l])=>`<button class="avt${k===AVK?" on":""}" data-avk="${k}">${IT(l)}</button>`).join("")}</div>
+    <div class="avgrid">${Array.from({length:AVN[AVK]},(_,i)=>{ const lk=styleLocked(AVK,i); return `<button class="opt${me.av[AVK]===i?" on":""}${lk?" lk":""}" data-k="${AVK}" data-i="${i}">${avatarSVG(Object.assign({},me.av,{[AVK]:i}),58)}${lk?'<span class="lki">🔒</span>':""}</button>`; }).join("")}</div>
+    ${hasStyle()?"":`<button class="mbtn" id="pStyle"><span class="mi">✨</span><span><b>${LANG==="tr"?"Stil Paketi":"Style Pack"}</b><small>${LANG==="tr"?"Kilitli şapka, aksesuar ve şekilleri aç":"Unlock the locked hats, accessories and shapes"}</small></span></button>`}`;
+    $("pRand").onclick=()=>{ let a; do{ a=rndAv(); }while(Object.keys(a).some(k=>styleLocked(k,a[k]))); me.av=a; saveAv(); renderProfile(); sfx("vote"); };
+    const ps=$("pStyle"); if(ps) ps.onclick=openStyle;
+    B.onclick=e=>{ const tb=e.target.closest(".avt"); if(tb){ window.AVK=tb.dataset.avk; renderProfile(); return; }
+      const b=e.target.closest(".opt"); if(!b) return; const k=b.dataset.k, i=+b.dataset.i;
+      if(styleLocked(k,i)){ openStyle(); return; }
+      me.av[k]=i; saveAv(); renderProfile(); sfx("vote"); const pb=document.querySelector(".avbig svg"); if(pb&&pb.animate) pb.animate([{transform:"scale(1)"},{transform:"scale(1.12) rotate(-4deg)"},{transform:"scale(1)"}],{duration:320,easing:"cubic-bezier(.3,1.6,.5,1)"}); };
   } else {
     const rows=FRIENDS.slice().sort((a,b)=>b.w-a.w);
     B.innerHTML=`<div class="frow add"><input class="txt" id="fCode" placeholder="BB-12345" maxlength="8"><button class="btn" id="fAdd" style="width:auto;padding:10px 14px">${t("addFriend")}</button></div>`+rows.map((f,i)=>`<div class="frow"><span class="frk">${i+1}</span>${avatarSVG(f.av,40)}<span class="fnm"><b>${esc(f.name)}</b><small>${f.g} ${t("games")}${f.sample?` · ${t("sample")}`:""}</small></span><span class="fw"><b>${f.w}</b><small>🏟️ ${t("arenaWins")}</small></span></div>`).join("")+`<button class="btn" id="fInv">📨 ${t("invite")}</button>`;
@@ -2820,7 +2855,7 @@ function openSettings(){
 const MASCOT=`<svg viewBox="0 0 60 60" class="masc"><polygon points="30,2 40,20 20,20" fill="#e8352b" stroke="#1B1020" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="38" r="20" fill="#e8352b" stroke="#1B1020" stroke-width="2.5"/><circle cx="23" cy="35" r="4.5" fill="#fff"/><circle cx="37" cy="35" r="4.5" fill="#fff"/><circle cx="24" cy="36" r="2" fill="#111"/><circle cx="38" cy="36" r="2" fill="#111"/><path d="M23 46 Q30 51 37 46" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
 function splash(cb){
   const o=document.createElement("div"); o.id="splash";
-  o.innerHTML=`<div class="sp1"><div class="spm">${MASCOT}</div><div class="spf">FLIX TOYS</div><div class="spp">${t("presents")}</div></div><div class="sp2"><div class="spl">Budget<br>Wars</div><div class="spt">${t("tagline")}</div><div class="spb">${t("tapStart")}</div></div>`;
+  o.innerHTML=`<div class="sp1"><img class="splogo" src="img/flix-logo.webp" alt="Flix"><div class="spf">Flix Toys</div><div class="spp">${t("presents")}</div></div><div class="sp2"><div class="spl">Budget<br>Wars</div><div class="spt">${t("tagline")}</div><div class="spb">${t("tapStart")}</div></div>`;
   document.body.appendChild(o); let done=false;
   const go=()=>{ if(done) return; done=true; o.classList.add("out"); setTimeout(()=>{ o.remove(); cb(); },380); };
   setTimeout(()=>o.classList.add("s2"),1700);
@@ -3260,7 +3295,7 @@ if(NATIVE){
     A.showRewarded().then(r=>{ if(r&&r.rewarded){ sfx("sold"); confetti(40,1); cb&&cb(); } else toastN(LANG==="tr"?"Reklam tamamlanmadı, ödül verilmedi.":"Ad not finished, no reward."); }).catch(()=>toastN(LANG==="tr"?"Reklam şu an yok, biraz sonra dene.":"No ad right now, try again soon.")); };
   bannerHTML=function(){ return ""; };
   const price=()=>{ const n=window.FlixNative; return (n&&n.price(PREM_ID))||"…"; };
-  const doRestore=async(el)=>{ const n=window.FlixNative; if(!n){ el.textContent="—"; return; } try{ const got=await n.restore(); if(got.includes(PREM_ID)) window.__flixGrant(PREM_ID); el.textContent=PREM?"✓ Premium":(LANG==="tr"?"Geri yüklenecek satın alma yok":"Nothing to restore"); }catch(e){ el.textContent=LANG==="tr"?"Mağazaya ulaşılamadı":"Store unavailable"; } };
+  const doRestore=async(el)=>{ const n=window.FlixNative; if(!n){ el.textContent="—"; return; } try{ const got=await n.restore(); if(got.includes(PREM_ID)) window.__flixGrant(PREM_ID); if(got.includes("bb_style")) window.__flixGrant("bb_style"); el.textContent=PREM?"✓ Premium":(LANG==="tr"?"Geri yüklenecek satın alma yok":"Nothing to restore"); }catch(e){ el.textContent=LANG==="tr"?"Mağazaya ulaşılamadı":"Store unavailable"; } };
   const _openPremium24=openPremium;
   openPremium=function(){ _openPremium24();
     const b=$("pmBuy"); if(!b) return;
@@ -3285,7 +3320,7 @@ if(NATIVE){
 
 /* ===== v25: 10.000 sentetik oyuncu bulgularina gore: deger ipucu, kalan parca, ilk oyun kocu, yeni oyuncuya yumusak bot ===== */
 const _botMax25=botMax;
-botMax=function(S_,pi){ const m=_botMax25(S_,pi); return (pi===1&&STAT&&STAT.g<3)?Math.floor(m*0.75):m; };
+botMax=function(S_,pi){ const m=_botMax25(S_,pi); if(pi!==1||m<=0) return m; const k=(STAT&&STAT.g<1)?1.1:1.4; return Math.max(1,Math.round(m*k+Math.random()*1.6)); };
 function addHints25(){
   if(!S||S.phase!=="auction") return; const st=document.querySelector("#gameBox .stage"); if(!st||st.querySelector(".vhint")) return;
   const cat=CATS[S.cat], mi=myIdx(), me_=S.players[mi]||S.players[0], cur=S.order[S.idx];
@@ -3311,7 +3346,7 @@ render=function(){ const r=_render25.apply(this,arguments); try{ addHints25(); }
     (c.lots||[]).forEach(l=>{ if(l.id==="poo"){ l.n="Otelin yanında inşaat"; if(l.e) l.e="x_speaker"; } });
   }
 })();
-Object.assign(ITEN,{"Cesur Burger":"Bold Burger","Sıra Dışı Pizza":"Unusual Pizza","Cesur Külah":"Bold Cone","Sıra Dışı Kahvaltı":"Unusual Breakfast","Doğa Pikniği":"Nature Picnic","Otelin yanında inşaat":"Construction next to the hotel"});
+Object.assign(ITEN,{"Hayalindeki burger":"Your dream burger","Cesur Burger":"Bold Burger","Sıra Dışı Pizza":"Unusual Pizza","Cesur Külah":"Bold Cone","Sıra Dışı Kahvaltı":"Unusual Breakfast","Doğa Pikniği":"Nature Picnic","Otelin yanında inşaat":"Construction next to the hotel"});
 
 /* ===== v26: nasil oynanir: tek ekran, gercek oynanis videosu + 3 adim ===== */
 openHow=function(cb){
@@ -3325,6 +3360,124 @@ openHow=function(cb){
   $("ov").classList.add("on");
   const v=$("ovBox").querySelector("video"); if(v){ v.muted=true; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }
   $("hwN").onclick=()=>{ LSS("bbIntro2",1); try{localStorage.setItem("bbIntro","1");}catch(e){} $("ov").classList.remove("on"); cb&&cb(); };
+};
+
+/* ===== v27: kombin parcalari mankene oturan vektor cizimler ===== */
+const OWEAR={
+ jeans:`<path d="M77 129h46l-3 57h-16l-4-42-4 42h-16z" fill="#3E6FB8" stroke="#22140E" stroke-width="1.6" stroke-linejoin="round"/><path d="M100 131v12M82 135h36" stroke="#9cc0f0" stroke-width="1" opacity=".7"/><path d="M84 180h14M102 180h14" stroke="#2a4f88" stroke-width="2"/>`,
+ tshirt:`<path d="M73 71q27-11 54 0l14 15-9 9-6-6 4 44h-60l4-44-6 6-9-9z" fill="#F2F2F2" stroke="#22140E" stroke-width="1.6" stroke-linejoin="round"/><path d="M92 69q8 6 16 0" fill="none" stroke="#22140E" stroke-width="1.4"/>`,
+ coat:`<path d="M72 71q28-12 56 0l8 60-2 34h-27l-7-62-7 62h-27l-2-34z" fill="#C8955A" stroke="#22140E" stroke-width="1.6" stroke-linejoin="round"/><path d="M72 72l-12 54 7 2 11-44M128 72l12 54-7 2-11-44" fill="#B98348" stroke="#22140E" stroke-width="1.5" stroke-linejoin="round"/><path d="M92 69l8 22 8-22" fill="none" stroke="#22140E" stroke-width="1.5"/><circle cx="104" cy="105" r="2" fill="#22140E"/><circle cx="104" cy="118" r="2" fill="#22140E"/>`,
+ dress:`<path d="M84 70h32l2 20 22 76h-80l22-76z" fill="#3A7BE0" stroke="#22140E" stroke-width="1.6" stroke-linejoin="round"/><path d="M86 70l-3-6M114 70l3-6" stroke="#22140E" stroke-width="1.6"/><path d="M82 92h36" stroke="#1E4FA8" stroke-width="3"/><path d="M70 150q30 8 60 0" fill="none" stroke="#7fb0ff" stroke-width="1.2" opacity=".7"/>`,
+ shoe:`<path d="M84 181h18v8h-22q-2-5 4-8zM98 181h18q6 3 4 8h-22z" fill="#fff" stroke="#22140E" stroke-width="1.5" stroke-linejoin="round"/><path d="M80 189h22M98 189h22" stroke="#E8352B" stroke-width="2.4"/>`,
+ boot:`<path d="M86 164h14v26h-20q0-6 6-8zM100 164h14v18q6 2 6 8h-20z" fill="#7A4A22" stroke="#22140E" stroke-width="1.5" stroke-linejoin="round"/>`,
+ socks:`<path d="M86 168h12v14h-12zM102 168h12v14h-12z" fill="#fff" stroke="#22140E" stroke-width="1.3"/><path d="M86 172h12M86 176h12M102 172h12M102 176h12" stroke="#E8352B" stroke-width="1.6"/><path d="M80 186h22M98 186h22" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round"/>`,
+ scarf:`<path d="M86 64q14 10 28 0l2 8q-16 10-32 0z" fill="#E8352B" stroke="#22140E" stroke-width="1.4"/><path d="M106 70l4 26h-8z" fill="#E8352B" stroke="#22140E" stroke-width="1.4"/><path d="M103 80h6M104 88h6" stroke="#fff" stroke-width="1.4"/>`,
+ tie:`<path d="M97 68h6l-1 5 4 28-6 7-6-7 4-28z" fill="#1F3A8A" stroke="#22140E" stroke-width="1.3" stroke-linejoin="round"/>`,
+ gem:`<path d="M88 66q12 14 24 0" fill="none" stroke="#FFC21A" stroke-width="1.6"/><path d="M96 76l4-4 4 4-4 6z" fill="#7FE0FF" stroke="#22140E" stroke-width="1.2"/>`,
+ watch:`<rect x="58" y="114" width="9" height="9" rx="2" fill="#FFC21A" stroke="#22140E" stroke-width="1.3"/><circle cx="62.5" cy="118.5" r="2.4" fill="#fff"/>`,
+ handbag:`<path d="M136 124q6-10 12 0" fill="none" stroke="#22140E" stroke-width="2"/><rect x="132" y="124" width="20" height="16" rx="4" fill="#E35D9C" stroke="#22140E" stroke-width="1.5"/>`,
+ gloves:`<circle cx="62" cy="128" r="5.5" fill="#8B5CF6" stroke="#22140E" stroke-width="1.3"/><circle cx="138" cy="128" r="5.5" fill="#8B5CF6" stroke="#22140E" stroke-width="1.3"/>`,
+ backpack:`<rect x="120" y="76" width="22" height="34" rx="6" fill="#FF7A2F" stroke="#22140E" stroke-width="1.5"/><path d="M84 70l-2 30M116 70l2 30" stroke="#FF7A2F" stroke-width="3"/>`,
+ cap:`<path d="M85 40q0-17 15-17t15 17z" fill="#2F6BFF" stroke="#22140E" stroke-width="1.5"/><path d="M100 40h24q-2 4-24 4z" fill="#1F4FCC" stroke="#22140E" stroke-width="1.4"/>`,
+ tophat:`<rect x="88" y="14" width="24" height="22" rx="2" fill="#22140E"/><rect x="82" y="35" width="36" height="5" rx="2" fill="#22140E"/><rect x="88" y="29" width="24" height="4" fill="#E8352B"/>`,
+ crown2:`<path d="M86 36l2-14 7 7 5-10 5 10 7-7 2 14z" fill="#FFC21A" stroke="#22140E" stroke-width="1.4" stroke-linejoin="round"/><circle cx="100" cy="30" r="2" fill="#E8352B"/>`,
+ sunglasses:`<rect x="87" y="40" width="11" height="7" rx="3" fill="#14101A"/><rect x="102" y="40" width="11" height="7" rx="3" fill="#14101A"/><path d="M98 43h4" stroke="#14101A" stroke-width="1.6"/>`,
+ clown:`<circle cx="100" cy="49" r="4.5" fill="#FF2D2D" stroke="#22140E" stroke-width="1.2"/>`
+};
+outfitSVG=function(catKey,owned,fresh){
+  const C=CATS[catKey], f=new Set(fresh||[]), L=owned.map(id=>lotOf(C,id)).filter(Boolean);
+  let s=`<rect width="200" height="200" fill="#efe6da"/><ellipse cx="100" cy="192" rx="46" ry="6" fill="#0002"/>`;
+  const has=id=>L.some(l=>l.id===id), g=(id)=>`<g class="si${f.has(id)?" pop":""}" data-id="${id}">${OWEAR[id]||""}</g>`;
+  if(has("backpack")) s+=g("backpack").replace('<path d="M84 70l-2 30M116 70l2 30" stroke="#FF7A2F" stroke-width="3"/>','');
+  s+=`<g fill="#e3d2bd" stroke="#b9a48c" stroke-width="1.2"><path d="M74 74l-12 52M126 74l12 52" stroke="#e3d2bd" stroke-width="8" stroke-linecap="round"/><path d="M80 130h40l-3 58h-14l-3-42-3 42h-14z"/><path d="M74 72q26-10 52 0l6 60h-64z"/><rect x="94" y="56" width="12" height="12"/><circle cx="100" cy="44" r="15"/></g>`;
+  ["socks","jeans","shoe","boot","dress","tshirt","coat","scarf","tie","gem","watch","gloves","handbag","cap","tophat","crown2","sunglasses","clown"].forEach(id=>{ if(has(id)) s+=g(id); });
+  if(has("backpack")) s+=`<path d="M84 70l-2 30M116 70l2 30" stroke="#FF7A2F" stroke-width="3"/>`;
+  const st=L.reduce((a,l)=>a+Math.max(0,l.p),0);
+  s+=`<g transform="translate(8 8)"><rect width="70" height="14" rx="7" fill="#2a140b"/><text x="7" y="10.2" font-size="7.2" font-weight="900" fill="#ffd54a" font-family="Bricolage Grotesque,Arial">${LANG==="tr"?"STİL":"STYLE"} ${st*4}</text></g>`;
+  return `<svg viewBox="0 0 200 200" class="scn" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+};
+
+/* ===== v27: yeni alt kategoriler ===== */
+CATS.dessert={"ready": true, "layout": "escene", "tpl": "ground", "bg": "table", "n": "Tatlı tabağı", "e": "🍰", "t": "Hayalindeki tatlı tabağı", "hint": "parça", "base": "1f37d-fe0f", "noun": "Tatlı Tabağı", "bad": ["dessert12", "dessert12", "Tatlı Tabağı"], "syn": [["dessert0", "dessert6", 4, "Çilek şöleni"], ["dessert10", "dessert11", 3, "Ballı waffle"]], "lots": [{"id": "dessert0", "n": "Çilekli pasta", "p": 8, "e": "1f370", "a": "Pastalı"}, {"id": "dessert1", "n": "Cupcake", "p": 5, "e": "1f9c1", "a": "Cupcake'li"}, {"id": "dessert2", "n": "Donut", "p": 5, "e": "1f369", "a": "Donutlu"}, {"id": "dessert3", "n": "Kurabiye", "p": 4, "e": "1f36a", "a": "Kurabiyeli"}, {"id": "dessert4", "n": "Çikolata", "p": 6, "e": "1f36b", "a": "Çikolatalı"}, {"id": "dessert5", "n": "Puding", "p": 4, "e": "1f36e", "a": "Pudingli"}, {"id": "dessert6", "n": "Çilek", "p": 4, "e": "1f353", "a": "Çilekli"}, {"id": "dessert7", "n": "Kiraz", "p": 3, "e": "1f352", "a": "Kirazlı"}, {"id": "dessert8", "n": "Dondurma", "p": 6, "e": "1f366", "a": "Dondurmalı"}, {"id": "dessert9", "n": "Kruvasan", "p": 4, "e": "1f950", "a": "Kruvasanlı"}, {"id": "dessert10", "n": "Waffle", "p": 6, "e": "1f9c7", "a": "Waffle'lı"}, {"id": "dessert11", "n": "Bal", "p": 3, "e": "1f36f", "a": "Ballı"}, {"id": "dessert12", "n": "Şeker", "p": 2, "e": "1f36c", "a": "Şekerli"}]};
+EPOS.dessert=EPOS.breakfast;
+EBASEP.dessert=EBASEP.breakfast||[100,120,70];
+CN.dessert=["Tatlı tabağı","Dessert plate"];
+DEMO.dessert=["dessert0", "dessert1", "dessert2", "dessert3", "dessert5"];
+(TREE.find(g=>g.id==="food")||{games:[]}).games.push("dessert");
+CATS.farm={"ready": true, "layout": "escene", "tpl": "ground", "bg": "yard", "n": "Çiftlik", "e": "🐄", "t": "Hayalindeki çiftlik", "hint": "parça", "base": "", "noun": "Çiftlik", "bad": ["farm12", "farm12", "Çiftlik"], "syn": [["farm8", "farm2", 4, "Çoban ve sürü"], ["farm9", "farm10", 3, "Hasat zamanı"]], "lots": [{"id": "farm0", "n": "İnek", "p": 7, "e": "1f404", "a": "İnekli"}, {"id": "farm1", "n": "Domuz", "p": 4, "e": "1f416", "a": "Domuzlu"}, {"id": "farm2", "n": "Koyun", "p": 5, "e": "1f411", "a": "Koyunlu"}, {"id": "farm3", "n": "Horoz", "p": 4, "e": "1f413", "a": "Horozlu"}, {"id": "farm4", "n": "At", "p": 7, "e": "1f434", "a": "Atlı"}, {"id": "farm5", "n": "Ördek", "p": 3, "e": "1f986", "a": "Ördekli"}, {"id": "farm6", "n": "Keçi", "p": 4, "e": "1f410", "a": "Keçili"}, {"id": "farm7", "n": "Tavşan", "p": 3, "e": "1f407", "a": "Tavşanlı"}, {"id": "farm8", "n": "Çoban köpeği", "p": 6, "e": "1f415", "a": "Köpekli"}, {"id": "farm9", "n": "Traktör", "p": 8, "e": "1f69c", "a": "Traktörlü"}, {"id": "farm10", "n": "Mısır tarlası", "p": 4, "e": "1f33d", "a": "Mısırlı"}, {"id": "farm11", "n": "Ayçiçeği", "p": 3, "e": "1f33b", "a": "Ayçiçekli"}, {"id": "farm12", "n": "Arı kovanı", "p": 4, "e": "1f41d", "a": "Arılı"}]};
+EPOS.farm=EPOS.pets;
+EBASEP.farm=null||[100,120,70];
+CN.farm=["Çiftlik","Farm"];
+DEMO.farm=["farm0", "farm1", "farm2", "farm3", "farm5"];
+(TREE.find(g=>g.id==="animals")||{games:[]}).games.push("farm");
+CATS.sea={"ready": true, "layout": "escene", "tpl": "orbit", "bg": "space", "n": "Deniz dünyası", "e": "🐬", "t": "Hayalindeki akvaryum", "hint": "parça", "base": "1fab8", "noun": "Akvaryum", "bad": ["sea12", "sea12", "Akvaryum"], "syn": [["sea0", "sea1", 4, "Okyanus devleri"], ["sea7", "sea8", 3, "Kabuklular"]], "lots": [{"id": "sea0", "n": "Yunus", "p": 7, "e": "1f42c", "a": "Yunuslu"}, {"id": "sea1", "n": "Balina", "p": 8, "e": "1f433", "a": "Balinalı"}, {"id": "sea2", "n": "Köpekbalığı", "p": 7, "e": "1f988", "a": "Köpekbalıklı"}, {"id": "sea3", "n": "Ahtapot", "p": 6, "e": "1f419", "a": "Ahtapotlu"}, {"id": "sea4", "n": "Deniz kaplumbağası", "p": 5, "e": "1f422", "a": "Kaplumbağalı"}, {"id": "sea5", "n": "Tropik balık", "p": 4, "e": "1f420", "a": "Balıklı"}, {"id": "sea6", "n": "Balon balığı", "p": 4, "e": "1f421", "a": "Balon Balıklı"}, {"id": "sea7", "n": "Yengeç", "p": 3, "e": "1f980", "a": "Yengeçli"}, {"id": "sea8", "n": "Istakoz", "p": 4, "e": "1f99e", "a": "Istakozlu"}, {"id": "sea9", "n": "Kalamar", "p": 3, "e": "1f991", "a": "Kalamarlı"}, {"id": "sea10", "n": "Deniz kabuğu", "p": 2, "e": "1f41a", "a": "Kabuklu"}, {"id": "sea11", "n": "Fok", "p": 5, "e": "1f9ad", "a": "Foklu"}, {"id": "sea12", "n": "Denizanası", "p": 3, "e": "1fabc", "a": "Denizanalı"}]};
+EPOS.sea=EPOS.space;
+EBASEP.sea=EBASEP.space||[100,120,70];
+CN.sea=["Deniz dünyası","Ocean world"];
+DEMO.sea=["sea0", "sea1", "sea2", "sea3", "sea5"];
+(TREE.find(g=>g.id==="animals")||{games:[]}).games.push("sea");
+CATS.magic={"ready": true, "layout": "escene", "tpl": "orbit", "bg": "castle", "n": "Büyü okulu", "e": "🧙", "t": "Hayalindeki büyü okulu", "hint": "parça", "base": "1f3f0", "noun": "Büyü Okulu", "bad": ["magic12", "magic12", "Büyü Okulu"], "syn": [["magic0", "magic1", 4, "Usta büyücü"], ["magic5", "magic12", 4, "Efsanevi ikili"]], "lots": [{"id": "magic0", "n": "Büyücü", "p": 8, "e": "1f9d9", "a": "Büyücülü"}, {"id": "magic1", "n": "Sihirli değnek", "p": 6, "e": "1fa84", "a": "Değnekli"}, {"id": "magic2", "n": "Kristal küre", "p": 5, "e": "1f52e", "a": "Küreli"}, {"id": "magic3", "n": "Büyü parşömeni", "p": 4, "e": "1f4dc", "a": "Parşömenli"}, {"id": "magic4", "n": "İksir", "p": 5, "e": "1f9ea", "a": "İksirli"}, {"id": "magic5", "n": "Ejderha", "p": 8, "e": "1f409", "a": "Ejderhalı"}, {"id": "magic6", "n": "Baykuş", "p": 4, "e": "1f989", "a": "Baykuşlu"}, {"id": "magic7", "n": "Uçan süpürge", "p": 6, "e": "1f9f9", "a": "Süpürgeli"}, {"id": "magic8", "n": "Yıldız tozu", "p": 3, "e": "2b50", "a": "Yıldızlı"}, {"id": "magic9", "n": "Hilal", "p": 3, "e": "1f319", "a": "Aylı"}, {"id": "magic10", "n": "Sihirli mantar", "p": 2, "e": "1f344", "a": "Mantarlı"}, {"id": "magic11", "n": "Büyü kitapları", "p": 5, "e": "1f4da", "a": "Kitaplı"}, {"id": "magic12", "n": "Tek boynuz", "p": 7, "e": "1f984", "a": "Tek Boynuzlu"}]};
+EPOS.magic=EPOS.war;
+EBASEP.magic=EBASEP.war||[100,120,70];
+CN.magic=["Büyü okulu","Magic school"];
+DEMO.magic=["magic0", "magic1", "magic2", "magic3", "magic5"];
+(TREE.find(g=>g.id==="fantasy")||{games:[]}).games.push("magic");
+CATS.camp={"ready": true, "layout": "escene", "tpl": "ground", "bg": "forest", "n": "Kamp ateşi", "e": "🏕️", "t": "Hayalindeki kamp", "hint": "parça", "base": "26fa", "noun": "Kamp", "bad": ["camp12", "camp12", "Kamp"], "syn": [["camp0", "camp7", 4, "Ateşte sosis"], ["camp0", "camp11", 4, "Ateş başı şarkılar"]], "lots": [{"id": "camp0", "n": "Kamp ateşi", "p": 7, "e": "1f525", "a": "Ateşli"}, {"id": "camp1", "n": "Sırt çantası", "p": 4, "e": "1f392", "a": "Çantalı"}, {"id": "camp2", "n": "El feneri", "p": 4, "e": "1f526", "a": "Fenerli"}, {"id": "camp3", "n": "Harita", "p": 3, "e": "1f5fa-fe0f", "a": "Haritalı"}, {"id": "camp4", "n": "Pusula", "p": 4, "e": "1f9ed", "a": "Pusulalı"}, {"id": "camp5", "n": "Olta", "p": 5, "e": "1f3a3", "a": "Oltalı"}, {"id": "camp6", "n": "Kano", "p": 6, "e": "1f6f6", "a": "Kanolu"}, {"id": "camp7", "n": "Sosis", "p": 4, "e": "1f32d", "a": "Sosisli"}, {"id": "camp8", "n": "Sincap", "p": 3, "e": "1f43f-fe0f", "a": "Sincaplı"}, {"id": "camp9", "n": "Odun", "p": 3, "e": "1fab5", "a": "Odunlu"}, {"id": "camp10", "n": "Sıcak çay", "p": 3, "e": "2615", "a": "Çaylı"}, {"id": "camp11", "n": "Gitar", "p": 6, "e": "1f3b8", "a": "Gitarlı"}, {"id": "camp12", "n": "Yıldızlı gece", "p": 5, "e": "1f30c", "a": "Yıldızlı"}]};
+EPOS.camp=EPOS.shelter;
+EBASEP.camp=EBASEP.shelter||[100,120,70];
+CN.camp=["Kamp ateşi","Campfire"];
+DEMO.camp=["camp0", "camp1", "camp2", "camp3", "camp5"];
+(TREE.find(g=>g.id==="auto")||{games:[]}).games.push("camp");
+CATS.band={"ready": true, "layout": "escene", "tpl": "orbit", "bg": "party", "n": "Müzik grubu", "e": "🎸", "t": "Hayalindeki müzik grubu", "hint": "parça", "base": "1f3a4", "noun": "Grup", "bad": ["band12", "band12", "Grup"], "syn": [["band0", "band1", 4, "Rock grubu"], ["band4", "band3", 3, "Caz ikilisi"]], "lots": [{"id": "band0", "n": "Elektro gitar", "p": 8, "e": "1f3b8", "a": "Rock"}, {"id": "band1", "n": "Davul", "p": 7, "e": "1f941", "a": "Davullu"}, {"id": "band2", "n": "Klavye", "p": 6, "e": "1f3b9", "a": "Synth"}, {"id": "band3", "n": "Trompet", "p": 5, "e": "1f3ba", "a": "Trompetli"}, {"id": "band4", "n": "Saksafon", "p": 5, "e": "1f3b7", "a": "Caz"}, {"id": "band5", "n": "Keman", "p": 5, "e": "1f3bb", "a": "Kemanlı"}, {"id": "band6", "n": "Kulaklık", "p": 3, "e": "1f3a7", "a": "DJ"}, {"id": "band7", "n": "Hoparlör", "p": 4, "e": "1f50a", "a": "Bas"}, {"id": "band8", "n": "Sahne ışığı", "p": 4, "e": "1f4a1", "a": "Işıklı"}, {"id": "band9", "n": "Disko topu", "p": 4, "e": "1faa9", "a": "Disko"}, {"id": "band10", "n": "Hit şarkı", "p": 6, "e": "1f3b6", "a": "Hit"}, {"id": "band11", "n": "Nota defteri", "p": 3, "e": "1f3bc", "a": "Notalı"}, {"id": "band12", "n": "Bas gitar", "p": 6, "e": "1fa98", "a": "Bas Gitarlı"}]};
+EPOS.band=EPOS.party;
+EBASEP.band=EBASEP.party||[100,120,70];
+CN.band=["Müzik grubu","Music band"];
+DEMO.band=["band0", "band1", "band2", "band3", "band5"];
+(TREE.find(g=>g.id==="home")||{games:[]}).games.push("band");
+Object.assign(ITEN,{"Çilekli pasta": "Strawberry cake", "Pastalı": "Cake", "Cupcake": "Cupcake", "Cupcake'li": "Cupcake", "Donut": "Donut", "Donutlu": "Donut", "Kurabiye": "Cookie", "Kurabiyeli": "Cookie", "Çikolata": "Chocolate", "Çikolatalı": "Chocolate", "Puding": "Pudding", "Pudingli": "Pudding", "Çilek": "Strawberries", "Çilekli": "Strawberry", "Kiraz": "Cherries", "Kirazlı": "Cherry", "Dondurma": "Ice cream", "Dondurmalı": "Ice Cream", "Kruvasan": "Croissant", "Kruvasanlı": "Croissant", "Waffle": "Waffle", "Waffle'lı": "Waffle", "Bal": "Honey", "Ballı": "Honey", "Şeker": "Candy", "Şekerli": "Candy", "Çilek şöleni": "Strawberry feast", "Ballı waffle": "Honey waffle", "Tatlı Tabağı": "Dessert Plate", "Hayalindeki tatlı tabağı": "Your dream dessert plate", "İnek": "Cow", "İnekli": "Cow", "Domuz": "Pig", "Domuzlu": "Pig", "Koyun": "Sheep", "Koyunlu": "Sheep", "Horoz": "Rooster", "Horozlu": "Rooster", "At": "Horse", "Atlı": "Horse", "Ördek": "Duck", "Ördekli": "Duck", "Keçi": "Goat", "Keçili": "Goat", "Tavşan": "Rabbit", "Tavşanlı": "Rabbit", "Çoban köpeği": "Sheepdog", "Köpekli": "Dog", "Traktör": "Tractor", "Traktörlü": "Tractor", "Mısır tarlası": "Corn field", "Mısırlı": "Corn", "Ayçiçeği": "Sunflowers", "Ayçiçekli": "Sunflower", "Arı kovanı": "Beehive", "Arılı": "Bee", "Çoban ve sürü": "Shepherd & flock", "Hasat zamanı": "Harvest time", "Çiftlik": "Farm", "Hayalindeki çiftlik": "Your dream farm", "Yunus": "Dolphin", "Yunuslu": "Dolphin", "Balina": "Whale", "Balinalı": "Whale", "Köpekbalığı": "Shark", "Köpekbalıklı": "Shark", "Ahtapot": "Octopus", "Ahtapotlu": "Octopus", "Deniz kaplumbağası": "Sea turtle", "Kaplumbağalı": "Turtle", "Tropik balık": "Tropical fish", "Balıklı": "Fish", "Balon balığı": "Pufferfish", "Balon Balıklı": "Puffer", "Yengeç": "Crab", "Yengeçli": "Crab", "Istakoz": "Lobster", "Istakozlu": "Lobster", "Kalamar": "Squid", "Kalamarlı": "Squid", "Deniz kabuğu": "Seashell", "Kabuklu": "Shell", "Fok": "Seal", "Foklu": "Seal", "Denizanası": "Jellyfish", "Denizanalı": "Jelly", "Okyanus devleri": "Ocean giants", "Kabuklular": "Shell squad", "Akvaryum": "Ocean", "Hayalindeki akvaryum": "Your dream ocean", "Büyücü": "Wizard", "Büyücülü": "Wizard", "Sihirli değnek": "Magic wand", "Değnekli": "Wand", "Kristal küre": "Crystal ball", "Küreli": "Crystal", "Büyü parşömeni": "Spell scroll", "Parşömenli": "Scroll", "İksir": "Potion", "İksirli": "Potion", "Ejderha": "Dragon", "Ejderhalı": "Dragon", "Baykuş": "Owl", "Baykuşlu": "Owl", "Uçan süpürge": "Flying broom", "Süpürgeli": "Broom", "Yıldız tozu": "Star dust", "Yıldızlı": "Starry", "Hilal": "Crescent moon", "Aylı": "Moon", "Sihirli mantar": "Magic mushroom", "Mantarlı": "Mushroom", "Büyü kitapları": "Spell books", "Kitaplı": "Book", "Tek boynuz": "Unicorn", "Tek Boynuzlu": "Unicorn", "Usta büyücü": "Master wizard", "Efsanevi ikili": "Legendary duo", "Büyü Okulu": "Magic School", "Hayalindeki büyü okulu": "Your dream magic school", "Kamp ateşi": "Campfire", "Ateşli": "Campfire", "Sırt çantası": "Backpack", "Çantalı": "Backpack", "El feneri": "Flashlight", "Fenerli": "Flashlight", "Harita": "Map", "Haritalı": "Map", "Pusula": "Compass", "Pusulalı": "Compass", "Olta": "Fishing rod", "Oltalı": "Fishing", "Kano": "Canoe", "Kanolu": "Canoe", "Sosis": "Hot dog", "Sosisli": "Hot Dog", "Sincap": "Chipmunk", "Sincaplı": "Chipmunk", "Odun": "Firewood", "Odunlu": "Firewood", "Sıcak çay": "Hot tea", "Çaylı": "Tea", "Gitar": "Guitar", "Gitarlı": "Guitar", "Yıldızlı gece": "Starry night", "Ateşte sosis": "Campfire hot dogs", "Ateş başı şarkılar": "Campfire songs", "Kamp": "Camp", "Hayalindeki kamp": "Your dream camp", "Elektro gitar": "Electric guitar", "Rock": "Rock", "Davul": "Drums", "Davullu": "Drum", "Klavye": "Keyboard", "Synth": "Synth", "Trompet": "Trumpet", "Trompetli": "Trumpet", "Saksafon": "Saxophone", "Caz": "Jazz", "Keman": "Violin", "Kemanlı": "Violin", "Kulaklık": "Headphones", "DJ": "DJ", "Hoparlör": "Speakers", "Bas": "Bass", "Sahne ışığı": "Stage light", "Işıklı": "Lit", "Disko topu": "Disco ball", "Disko": "Disco", "Hit şarkı": "Hit song", "Hit": "Hit", "Nota defteri": "Sheet music", "Notalı": "Sheet", "Bas gitar": "Bass guitar", "Bas Gitarlı": "Bass", "Rock grubu": "Rock band", "Caz ikilisi": "Jazz duo", "Grup": "Band", "Hayalindeki müzik grubu": "Your dream band"});
+if(typeof PLAYC!=="undefined") PLAYC.push("dessert","farm","sea","magic","camp","band");
+
+/* ===== v27: Stil Paketi (reklam disi gelir): kilitli avatar parcalari ===== */
+const STYLE_ID="bb_style", STYLE_LOCK={s:[4],h:[3,6,7],a:[4],c:[7]};
+function hasStyle(){ return PREM||LS("bbStyle",false); }
+function styleLocked(k,i){ return !hasStyle()&&!!(STYLE_LOCK[k]&&STYLE_LOCK[k].includes(i)); }
+function openStyle(){
+  const tr=LANG==="tr", N=window.FlixNative, price=(N&&N.price&&N.price(STYLE_ID))||"₺39,99";
+  const ex=[{s:4,c:7,e:2,m:1,h:7,a:4},{s:1,c:5,e:0,m:3,h:3,a:4},{s:2,c:2,e:4,m:1,h:6,a:0}];
+  $("ovBox").innerHTML=`<div class="disp" style="font-size:24px;text-align:center">✨ ${tr?"Stil Paketi":"Style Pack"}</div>
+  <div style="display:flex;justify-content:center;gap:6px">${ex.map(a=>avatarSVG(a,88)).join("")}</div>
+  <div style="font-size:14px;text-align:center">${tr?"Kulaklı şekil, turkuaz renk, taç, kulaklık, sihirbaz şapkası ve yıldız rozeti. Tek seferlik, abonelik değil. Premium'da zaten var.":"Cat-ear shape, teal color, crown, headphones, wizard hat and star badge. One-time, not a subscription. Included in Premium."}</div>
+  <button class="btn go" id="stBuy">${tr?"Satın al":"Buy"} · ${price}</button><button class="btn alt" id="stPrem">👑 Premium</button><button class="btn alt" id="ovClose">${t("close")}</button>`;
+  $("ov").classList.add("on"); $("ovClose").onclick=()=>$("ov").classList.remove("on"); $("stPrem").onclick=()=>openPremium();
+  $("stBuy").onclick=async()=>{
+    if(NATIVE&&N){ const r=await N.buy(STYLE_ID); if(r===true) window.__flixGrant(STYLE_ID); else return; }
+    else { LSS("bbStyle",true); }
+    $("ov").classList.remove("on"); confetti(80,0); sfx("win"); renderProfile(); };
+}
+const _grant27=window.__flixGrant;
+window.__flixGrant=function(id,tx){ if(id===STYLE_ID){ LSS("bbStyle",true); try{ renderProfile(); }catch(e){} return true; } return _grant27(id,tx); };
+
+/* ===== v27: nasil oynanir: adim adim, gorselli ===== */
+openHow=function(cb){
+  const tr=LANG==="tr"; let k=0;
+  const P=[
+   {h:tr?"15 saniyede oyun":"The game in 15 seconds", v:`<div class="howv"><video src="img/howto_${tr?"tr":"en"}.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video></div>`, b:tr?"Bir tur böyle geçer. Şimdi adım adım bakalım.":"This is one round. Now step by step."},
+   {h:tr?"1. Herkes 20$ ile başlar":"1. Everyone starts with $20", v:`<div class="hw2"><div class="hwal"><div>${avatarSVG(me.av,64)}</div><b>$20</b><small>${tr?"Sen":"You"}</small></div><div class="hvs">VS</div><div class="hwal"><div>${avatarSVG({s:1,c:4,e:2,m:1,h:2,a:0},64)}</div><b>$20</b><small>${tr?"Rakip":"Rival"}</small></div></div>`, b:tr?"Bütçe herkes için aynı. Kim daha akıllı harcarsa o kazanır.":"Same budget for all. Whoever spends smarter wins."},
+   {h:tr?"2. Parçalar tek tek açık artırmaya çıkar":"2. Items are auctioned one by one", v:`<div class="hw3"><img src="img/e/1f355.webp" alt=""><div class="hw3b"><small>${tr?"Şu anki teklif":"Current bid"}</small><b>$3 · ${tr?"Rakip":"Rival"}</b></div><div class="hw3r"><span class="hbtn go">+$1 ${tr?"Teklif":"Bid"}</span><span class="hbtn">${tr?"Pas":"Pass"}</span></div></div>`, b:tr?"Teklifi 1$ artır ya da pas geç. Kimse artırmazsa parça son teklifi verene gider.":"Raise by $1 or pass. If nobody raises, the last bidder gets it."},
+   {h:tr?"3. Paranı dengeli harca":"3. Spend wisely", v:`<div class="hw4"><div class="vhint">💡 ${tr?"Sana değeri ~$4 · Kalan 6 parça":"Worth ~$4 to you · 6 items left"}</div><div class="hw4r"><span>🍕 $4 ✅</span><span>🧀 $12 ❌</span></div></div>`, b:tr?"Tüm paranı ilk parçaya yatırma. İpucu, bir parçaya ne kadar vermeye değer onu söyler. Birbirine uyan parçalar ek puan getirir.":"Don't blow it all on the first item. The hint shows what an item is worth. Matching items give bonus points."},
+   {h:tr?"4. En iyisini kim kurdu?":"4. Who built it best?", v:`<div class="hw5">🏆</div>`, b:tr?"Sonunda herkesin eseri yan yana çıkar. Arkadaşların ya da Arena oylar, en çok oy alan kazanır. Sporda skor tutulur.":"At the end, builds go side by side. Friends or the Arena vote; most votes wins. Sports keep score."}
+  ];
+  const R=()=>{ const q=P[k], last=k===P.length-1;
+    $("ovBox").innerHTML=`<div class="disp" style="font-size:22px;text-align:center">${q.h}</div>${q.v}<div class="hwtxt">${q.b}</div>
+    <div class="hwdots">${P.map((_,i)=>`<i class="${i===k?"on":""}"></i>`).join("")}</div>
+    <div class="hwnav">${k?`<button class="btn alt" id="hwB">←</button>`:""}<button class="btn go" id="hwN">${last?t("letsgo"):(tr?"İleri":"Next")}</button></div>${last?"":`<button class="hwskip" id="hwS">${tr?"Geç":"Skip"}</button>`}`;
+    const v=$("ovBox").querySelector("video"); if(v){ v.muted=true; const pp=v.play(); if(pp&&pp.catch) pp.catch(()=>{}); }
+    const end=()=>{ LSS("bbIntro2",1); try{localStorage.setItem("bbIntro","1");}catch(e){} $("ov").classList.remove("on"); cb&&cb(); };
+    $("hwN").onclick=()=>{ if(last) end(); else { k++; R(); sfx("vote"); } };
+    if($("hwB")) $("hwB").onclick=()=>{ k--; R(); };
+    if($("hwS")) $("hwS").onclick=end;
+  };
+  $("ov").classList.add("on"); R();
 };
 
 window.__bb={worstSVG,outfitSVG,sportResult,claimName,badName,maybeReview,boxerSVG,isUnlocked,openSettings,openProfile,openLocked,showInterstitial,showRewarded,get DAILY(){return DAILY;},setLang:(l)=>{LANG=l;applyLang();refreshMenus();},buildHTMLx:(k,o)=>buildHTML(k,o,{},[]),stackHTMLx:(o)=>stackHTML(o,[]),stackGeo,share,quickMatch,flyTo,render,CATS,mkLobby,mkPlayer,beginGame,tick,act,sell,botMax,scoreOf,valueOf,get S(){return S;},get role(){return role;},get code(){return code;},get sel(){return sel;},T_OPEN,T_BID,T_SOLD};

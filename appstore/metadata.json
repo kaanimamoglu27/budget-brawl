@@ -1,65 +1,81 @@
 {
- "bundleId": "com.flixtoys.budgetwars",
- "sku": "budgetwars1",
- "primaryLocale": "tr",
- "version": "1.0",
- "copyright": "2026 FLIX TOYS",
- "categories": {
-  "primary": "GAMES",
-  "sub1": "GAMES_CASUAL",
-  "sub2": "GAMES_FAMILY"
- },
- "contentRights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
- "urls": {
-  "support": "https://onatdenizsener.github.io/budget-brawl/destek.html",
-  "marketing": "https://www.flixgamestudios.com",
-  "privacy": "https://www.flixtoysofficial.com/sayfa/flix-toys-privacy-policy",
-  "terms": "https://www.flixtoysofficial.com/sayfa/flix-toys-end-user-license-agreement-eula",
-  "eula": "https://www.flixtoysofficial.com/sayfa/flix-toys-end-user-license-agreement-eula",
-  "kvkk": "https://www.flixtoysofficial.com/sayfa/flix-toys-kvkk-aydinlatma-metni",
-  "legal": "https://www.flixtoysofficial.com/sayfa/flix-toys-legal-information-support-hukuki-bilgiler-ve-destek"
- },
- "localizations": {
-  "tr": {
-   "name": "Budget Wars: 20$ Açık Artırma",
-   "subtitle": "En iyisini kur, oylamada kazan",
-   "promotionalText": "Aynı bütçe, tek tek gelen parçalar, canlı teklif. Burgerden futbol takımına 28 oyun. Kim daha iyisini kurdu? Arkadaşların ya da Arena karar versin.",
-   "keywords": "parti,arkadaş,teklif,müzayede,burger,futbol,basketbol,bütçe,oylama,draft,kombin,meydan,online",
-   "description": "Herkesin bütçesi aynı: 20 dolar. Parçalar tek tek ekrana gelir, teklif verirsin, rakibin artırır. Burgerin için peynir mi alırsın, yoksa parayı köfteye mi saklarsın?\n\nNASIL OYNANIR\n• Taş-kağıt-makasla kimin başlayacağı belirlenir\n• Her parça açık artırmayla satılır, teklif 1'er dolar artar\n• Bütçe bitince ne aldıysan onunla kurarsın\n• Kimin daha iyi kurduğuna arkadaşların ya da Arena karar verir\n\n28 OYUN, 8 GRUP\n• Yemek: en iyi burger, pizza, kahvaltı tabağı\n• Spor: 11 kişilik futbol, 5 kişilik basketbol, boksör. Sporda skor tutulur, maçı kazanmaya çalış!\n• En kötüsü: hepsi kötü… en az kötüsünü kapmaya çalış\n• Karşılaşmalar, fantastik takımlar, hayvanlar, kombin, oyun odası ve araba\n\nARENA\nKurduğun düzeni gönder, insanlar sağa sola kaydırarak oylasın. Günde 36 yeni düello.\n\nARKADAŞLARINLA YA DA ONLINE\nAynı odada arkadaşlarınla oyna ya da online eşleş. 10 saniyede kimse gelmezse rakibin hazır.\n\nTürkçe ve İngilizce; menüler ayrıca Almanca, Fransızca, İspanyolca ve Arapça.\nÜcretsiz oynanır; her gruptan 2 oyun açık. Reklamsız ve tüm oyunlar için tek seferlik Premium.\n\nFlix Toys'tan.",
-   "whatsNew": "Budget Wars yayında! 28 oyun, Arena oylaması ve online eşleşme.",
-   "reviewNotes": "Budget Wars is a party game. Players bid with an in-game virtual budget ($20, not real money) on items to build the best burger, team, outfit etc. No real-money gambling, no prizes, no purchasable currency. The only IAP is a one-time Premium unlock (all games + no ads), restorable in Ayarlar (Settings) > Satın alımları geri yükle. No login. Arena duels show nicknames and captions: both pass a word filter, and every duel has ⋯ > Bildir / Engelle (report / block). To test quickly: OYNA > any group > any game > Bota karşı (vs bot)."
+  "bundleId": "com.flixtoys.budgetwars",
+  "sku": "budgetwars1",
+  "primaryLocale": "tr",
+  "version": "1.0",
+  "copyright": "2026 FLIX TOYS",
+  "categories": {
+    "primary": "GAMES",
+    "sub1": "GAMES_CASUAL",
+    "sub2": "GAMES_FAMILY"
   },
-  "en-US": {
-   "name": "Budget Wars: $20 Bid Party",
-   "subtitle": "Outbid friends, build the best",
-   "promotionalText": "Same budget, one item at a time, live bids. 28 games from burgers to basketball. Who built it better? Let your friends or the Arena decide.",
-   "keywords": "party,friends,bidding,draft,challenge,burger,football,basketball,vote,versus,multiplayer,outfit",
-   "description": "Everyone gets the same budget: $20. Items show up one at a time, you bid, your rival raises. Do you grab the cheese for your burger or save it for the patty?\n\nHOW TO PLAY\n• Rock-paper-scissors decides who opens\n• Every item goes to auction, bids rise $1 at a time\n• When the money's gone, you build with what you won\n• Your friends or the Arena decide who built it better\n\n28 GAMES, 8 GROUPS\n• Food: best burger, pizza, breakfast plate\n• Sports: football XI, basketball five, a boxer. Sports keep score, so play to win!\n• Worst: it's all bad… grab the least bad\n• Versus, fantasy squads, animals, outfits, gaming setup and cars\n\nTHE ARENA\nPost your build and let people swipe to vote. 36 new duels every day.\n\nWITH FRIENDS OR ONLINE\nPlay friends in the same room or get matched online. If nobody joins in 10 seconds, a rival is ready.\n\nEnglish and Turkish; menus also in German, French, Spanish and Arabic.\nFree to play with 2 games open in every group. One-time Premium removes ads and unlocks every game.\n\nFrom Flix Toys.",
-   "whatsNew": "Budget Wars is here! 28 games, Arena voting and online matches.",
-   "reviewNotes": "Budget Wars is a party game. Players bid with an in-game virtual budget ($20, not real money) on items to build the best burger, team, outfit etc. No real-money gambling, no prizes, no purchasable currency. The only IAP is a one-time Premium unlock (all games + no ads), restorable in Settings > Restore purchases. No login. Arena duels show nicknames and captions: both pass a word filter, and every duel has ⋯ > Report / Block. To test quickly: PLAY > any group > any game > vs bot."
+  "contentRights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
+  "urls": {
+    "support": "https://onatdenizsener.github.io/budget-brawl/destek.html",
+    "marketing": "https://www.flixgamestudios.com",
+    "privacy": "https://www.flixtoysofficial.com/sayfa/flix-toys-privacy-policy",
+    "terms": "https://www.flixtoysofficial.com/sayfa/flix-toys-end-user-license-agreement-eula",
+    "eula": "https://www.flixtoysofficial.com/sayfa/flix-toys-end-user-license-agreement-eula",
+    "kvkk": "https://www.flixtoysofficial.com/sayfa/flix-toys-kvkk-aydinlatma-metni",
+    "legal": "https://www.flixtoysofficial.com/sayfa/flix-toys-legal-information-support-hukuki-bilgiler-ve-destek"
+  },
+  "localizations": {
+    "tr": {
+      "name": "Budget Wars: 20$ Açık Artırma",
+      "subtitle": "En iyisini kur, oylamada kazan",
+      "promotionalText": "Aynı bütçe, tek tek gelen parçalar, canlı teklif. Burgerden futbol takımına 28 oyun. Kim daha iyisini kurdu? Arkadaşların ya da Arena karar versin.",
+      "keywords": "parti,arkadaş,teklif,müzayede,burger,futbol,basketbol,bütçe,oylama,draft,kombin,meydan,online",
+      "description": "Herkesin bütçesi aynı: 20 dolar. Parçalar tek tek ekrana gelir, teklif verirsin, rakibin artırır. Burgerin için peynir mi alırsın, yoksa parayı köfteye mi saklarsın?\n\nNASIL OYNANIR\n• Taş-kağıt-makasla kimin başlayacağı belirlenir\n• Her parça açık artırmayla satılır, teklif 1'er dolar artar\n• Bütçe bitince ne aldıysan onunla kurarsın\n• Kimin daha iyi kurduğuna arkadaşların ya da Arena karar verir\n\n28 OYUN, 8 GRUP\n• Yemek: en iyi burger, pizza, kahvaltı tabağı\n• Spor: 11 kişilik futbol, 5 kişilik basketbol, boksör. Sporda skor tutulur, maçı kazanmaya çalış!\n• En kötüsü: hepsi kötü… en az kötüsünü kapmaya çalış\n• Karşılaşmalar, fantastik takımlar, hayvanlar, kombin, oyun odası ve araba\n\nARENA\nKurduğun düzeni gönder, insanlar sağa sola kaydırarak oylasın. Günde 36 yeni düello.\n\nARKADAŞLARINLA YA DA ONLINE\nAynı odada arkadaşlarınla oyna ya da online eşleş. 10 saniyede kimse gelmezse rakibin hazır.\n\nTürkçe ve İngilizce; menüler ayrıca Almanca, Fransızca, İspanyolca ve Arapça.\nÜcretsiz oynanır; her gruptan 2 oyun açık. Reklamsız ve tüm oyunlar için tek seferlik Premium.\n\nFlix Toys'tan.",
+      "whatsNew": "Budget Wars yayında! 28 oyun, Arena oylaması ve online eşleşme.",
+      "reviewNotes": "Budget Wars is a party game. Players bid with an in-game virtual budget ($20, not real money) on items to build the best burger, team, outfit etc. No real-money gambling, no prizes, no purchasable currency. The only IAP is a one-time Premium unlock (all games + no ads), restorable in Ayarlar (Settings) > Satın alımları geri yükle. No login. Arena duels show nicknames and captions: both pass a word filter, and every duel has ⋯ > Bildir / Engelle (report / block). To test quickly: OYNA > any group > any game > Bota karşı (vs bot)."
+    },
+    "en-US": {
+      "name": "Budget Wars: $20 Bid Party",
+      "subtitle": "Outbid friends, build the best",
+      "promotionalText": "Same budget, one item at a time, live bids. 28 games from burgers to basketball. Who built it better? Let your friends or the Arena decide.",
+      "keywords": "party,friends,bidding,draft,challenge,burger,football,basketball,vote,versus,multiplayer,outfit",
+      "description": "Everyone gets the same budget: $20. Items show up one at a time, you bid, your rival raises. Do you grab the cheese for your burger or save it for the patty?\n\nHOW TO PLAY\n• Rock-paper-scissors decides who opens\n• Every item goes to auction, bids rise $1 at a time\n• When the money's gone, you build with what you won\n• Your friends or the Arena decide who built it better\n\n28 GAMES, 8 GROUPS\n• Food: best burger, pizza, breakfast plate\n• Sports: football XI, basketball five, a boxer. Sports keep score, so play to win!\n• Worst: it's all bad… grab the least bad\n• Versus, fantasy squads, animals, outfits, gaming setup and cars\n\nTHE ARENA\nPost your build and let people swipe to vote. 36 new duels every day.\n\nWITH FRIENDS OR ONLINE\nPlay friends in the same room or get matched online. If nobody joins in 10 seconds, a rival is ready.\n\nEnglish and Turkish; menus also in German, French, Spanish and Arabic.\nFree to play with 2 games open in every group. One-time Premium removes ads and unlocks every game.\n\nFrom Flix Toys.",
+      "whatsNew": "Budget Wars is here! 28 games, Arena voting and online matches.",
+      "reviewNotes": "Budget Wars is a party game. Players bid with an in-game virtual budget ($20, not real money) on items to build the best burger, team, outfit etc. No real-money gambling, no prizes, no purchasable currency. The only IAP is a one-time Premium unlock (all games + no ads), restorable in Settings > Restore purchases. No login. Arena duels show nicknames and captions: both pass a word filter, and every duel has ⋯ > Report / Block. To test quickly: PLAY > any group > any game > vs bot."
+    }
+  },
+  "iaps": [
+    {
+      "productId": "bb_premium",
+      "type": "NON_CONSUMABLE",
+      "refName": "Premium",
+      "priceTRY": 149.99,
+      "priceUSD": 3.99,
+      "reviewScreenshot": "appstore/iap_review.png",
+      "tr": {
+        "name": "Budget Wars Premium",
+        "description": "Tüm oyunlar açık, reklamsız"
+      },
+      "en-US": {
+        "name": "Budget Wars Premium",
+        "description": "Every game unlocked, no ads"
+      }
+    },
+    {
+      "productId": "bb_style",
+      "type": "NON_CONSUMABLE",
+      "refName": "Style Pack",
+      "priceTRY": 39.99,
+      "priceUSD": 0.99,
+      "reviewScreenshot": "appstore/iap_review_style.png",
+      "tr": {
+        "name": "Stil Paketi",
+        "description": "Kilitli avatar şekil, renk ve aksesuarları"
+      },
+      "en-US": {
+        "name": "Style Pack",
+        "description": "Locked avatar shapes, colors and accessories"
+      }
+    }
+  ],
+  "iapReviewNote": "Open any locked game (🔒) > Premium, or Profil > ⚙ Ayarlar. Premium unlocks every category and removes interstitial and rewarded ads. Restore with 'Satın alımları geri yükle' (Settings and the Premium screen).",
+  "testflight": {
+    "feedbackEmail": "flixofficial2025@gmail.com",
+    "description": "Budget Wars: $20 auction party game by Flix Toys. Play vs bot, try Arena voting, test Premium with a Sandbox account."
   }
- },
- "iaps": [
-  {
-   "productId": "bb_premium",
-   "type": "NON_CONSUMABLE",
-   "refName": "Premium",
-   "priceTRY": 149.99,
-   "priceUSD": 3.99,
-   "reviewScreenshot": "appstore/iap_review.png",
-   "tr": {
-    "name": "Budget Wars Premium",
-    "description": "Tüm oyunlar açık, reklamsız"
-   },
-   "en-US": {
-    "name": "Budget Wars Premium",
-    "description": "Every game unlocked, no ads"
-   }
-  }
- ],
- "iapReviewNote": "Open any locked game (🔒) > Premium, or Profil > ⚙ Ayarlar. Premium unlocks every category and removes interstitial and rewarded ads. Restore with 'Satın alımları geri yükle' (Settings and the Premium screen).",
- "testflight": {
-  "feedbackEmail": "flixofficial2025@gmail.com",
-  "description": "Budget Wars: $20 auction party game by Flix Toys. Play vs bot, try Arena voting, test Premium with a Sandbox account."
- }
 }

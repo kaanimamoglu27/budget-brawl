@@ -24,7 +24,7 @@
   // Product ids must match App Store Connect exactly (appstore/metadata.json).
   // Consumables (coin and gem packs) are never restored: each transaction is delivered once (S.txs) and finished.
   const CONSUMABLE = [];
-  const NON_CONSUMABLE = ['bb_premium'];
+  const NON_CONSUMABLE = ['bb_premium','bb_style'];
 
   let store = null; const pending = {}; const waiting = []; const deferred = new Set();
   function isCancel(e) { const C = window.CdvPurchase && window.CdvPurchase.ErrorCode; return !!e && e.code === ((C && C.PAYMENT_CANCELLED) || 6777006); }
