@@ -3447,6 +3447,7 @@ Object.assign(ITEN,{"Çilekli pasta": "Strawberry cake", "Pastalı": "Cake", "Cu
 if(typeof PLAYC!=="undefined") PLAYC.push("dessert","farm","sea","magic","camp","band");
 
 /* ===== v27: Stil Paketi (reklam disi gelir): kilitli avatar parcalari ===== */
+function toastBW(m){ try{ const d=document.createElement("div"); d.className="ntoast"; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }catch(e){} }
 const STYLE_ID="bb_style", STYLE_LOCK={s:[4],h:[3,6,7],a:[4],c:[7]};
 function hasStyle(){ return PREM||LS("bbStyle",false); }
 function styleLocked(k,i){ return !hasStyle()&&!!(STYLE_LOCK[k]&&STYLE_LOCK[k].includes(i)); }
@@ -3456,10 +3457,12 @@ function openStyle(){
   $("ovBox").innerHTML=`<div class="disp" style="font-size:24px;text-align:center">✨ ${tr?"Stil Paketi":"Style Pack"}</div>
   <div style="display:flex;justify-content:center;gap:6px">${ex.map(a=>avatarSVG(a,88)).join("")}</div>
   <div style="font-size:14px;text-align:center">${tr?"Kulaklı şekil, turkuaz renk, taç, kulaklık, sihirbaz şapkası ve yıldız rozeti. Tek seferlik, abonelik değil. Premium'da zaten var.":"Cat-ear shape, teal color, crown, headphones, wizard hat and star badge. One-time, not a subscription. Included in Premium."}</div>
-  <button class="btn go" id="stBuy">${tr?"Satın al":"Buy"} · ${price}</button><button class="btn alt" id="stPrem">👑 Premium</button><button class="btn alt" id="ovClose">${t("close")}</button>`;
+  ${NATIVE?"":`<div style="font-size:11px;background:#fff3c4;border-radius:10px;padding:6px 8px">Mock: ${tr?"Gerçek ödeme alınmaz.":"No real payment."}</div>`}<button class="btn go" id="stBuy">${tr?"Satın al":"Buy"} · ${price}</button><button class="btn alt" id="stPrem">👑 Premium</button><button class="btn alt" id="ovClose">${t("close")}</button>`;
   $("ov").classList.add("on"); $("ovClose").onclick=()=>$("ov").classList.remove("on"); $("stPrem").onclick=()=>openPremium();
   $("stBuy").onclick=async()=>{
-    if(NATIVE&&N){ const r=await N.buy(STYLE_ID); if(r===true) window.__flixGrant(STYLE_ID); else return; }
+    if(NATIVE){ if(!N){ toastBW(tr?"Mağazaya ulaşılamadı":"Store unavailable"); return; } const bb=$("stBuy"); bb.disabled=true; const r=await N.buy(STYLE_ID); bb.disabled=false;
+      if(r===true) window.__flixGrant(STYLE_ID);
+      else { toastBW(r==="pending"?(tr?"Onay bekleniyor (Satın Almak İçin Sor).":"Waiting for approval (Ask to Buy)."):r==="unavailable"?(tr?"Mağazaya ulaşılamadı, internetini kontrol et.":"Store unavailable, check your connection."):(tr?"Satın alma tamamlanamadı.":"Purchase failed.")); return; } }
     else { LSS("bbStyle",true); }
     $("ov").classList.remove("on"); confetti(80,0); sfx("win"); renderProfile(); };
 }
@@ -3539,6 +3542,13 @@ renderTop=function(B){
 $("arBody").addEventListener("click",e=>{ const v=e.target.closest("[data-vd2]"); if(!v) return; const d=allDuels().find(x=>x.id===v.dataset.vd2); if(d&&!myVote(d.id)){ sfx("vote"); castW(d,v.dataset.vs,1); } });
 
 /* ===== v28: bota karsi oyunlarda hakem karari ===== */
+const JT={tr:["Berabere!","Hakeme göre kazandın!","Hakeme göre bot kazandı","Hakem kararı","Parçaların değeri","Uyum bonusu","Kalan para (yarısı)","Toplam","Sen"],
+en:["It's a draw!","The judge says you win!","The judge picks the bot","Judge's score","Item value","Combo bonus","Money left (half)","Total","You"],
+ar:["تعادل!","الحكم يقول: فزت!","الحكم اختار البوت","قرار الحكم","قيمة القطع","مكافأة التناسق","المال المتبقي (النصف)","المجموع","أنت"],
+fr:["Égalité !","Le juge dit que tu gagnes !","Le juge choisit le bot","Note du juge","Valeur des objets","Bonus combo","Argent restant (moitié)","Total","Toi"],
+de:["Unentschieden!","Du hast gewonnen!","Der Schiedsrichter wählt den Bot","Wertung","Wert der Teile","Kombi-Bonus","Restgeld (Hälfte)","Gesamt","Du"],
+es:["¡Empate!","¡El juez dice que ganas!","El juez elige al bot","Puntuación del juez","Valor de los objetos","Bonus de combo","Dinero restante (mitad)","Total","Tú"]};
+const JX=k=>(JT[LANG]||JT.en)[k];
 function judgeOf(cat,p){ const s=scoreOf(cat,p); return {items:s.items,combos:s.combos,left:Math.floor(s.left/2),total:s.items+s.combos+Math.floor(s.left/2)}; }
 const _renderRes28=renderRes;
 renderRes=function(){
@@ -3549,11 +3559,11 @@ renderRes=function(){
   const cat=CATS[S.cat], mi=Math.max(0,myIdx()), J=S.players.map(p=>judgeOf(cat,p)), a=J[mi].total, b=J[1-mi].total, tr=LANG==="tr";
   const win=a>b, draw=a===b;
   if(first&&win){ STAT.w++; LSS("bbStat",STAT); }
-  $("rTitle").textContent=draw?(tr?"Berabere!":"It's a draw!"):win?(tr?"Hakeme göre kazandın!":"The judge says you win!"):(tr?"Hakeme göre bot kazandı":"The judge picks the bot");
+  $("rTitle").textContent=draw?JX(0):win?JX(1):JX(2);
   const row=(l,x,y)=>`<tr><td>${l}</td><td>${x}</td><td>${y}</td></tr>`;
   const box=document.createElement("div"); box.className="judge";
-  box.innerHTML=`<div class="jh">⚖️ ${tr?"Hakem kararı":"Judge's score"} <button class="jq" aria-label="?">?</button></div>
-  <table><tr><th></th><th>${tr?"Sen":"You"}</th><th>${esc(S.players[1-mi].name)}</th></tr>${row(tr?"Parçaların değeri":"Item value",J[mi].items,J[1-mi].items)}${row(tr?"Uyum bonusu":"Combo bonus",J[mi].combos,J[1-mi].combos)}${row(tr?"Kalan para (yarısı)":"Money left (half)",J[mi].left,J[1-mi].left)}<tr class="jt"><td>${tr?"Toplam":"Total"}</td><td>${a}</td><td>${b}</td></tr></table>
+  box.innerHTML=`<div class="jh">⚖️ ${JX(3)} <button class="jq" aria-label="?">?</button></div>
+  <table><tr><th></th><th>${JX(8)}</th><th>${esc(S.players[1-mi].name)}</th></tr>${row(JX(4),J[mi].items,J[1-mi].items)}${row(JX(5),J[mi].combos,J[1-mi].combos)}${row(JX(6),J[mi].left,J[1-mi].left)}<tr class="jt"><td>${JX(7)}</td><td>${a}</td><td>${b}</td></tr></table>
   <div class="jn" hidden>${tr?"Her parçanın bir değeri var; birbirine uyan parçalar bonus getirir. Harcamadığın paranın yarısı da puana eklenir. Arkadaşlarla ve Arenada ise kazananı oylar belirler.":"Each item has a value; matching items give a bonus. Half of your unspent money also counts. With friends and in the Arena, votes decide the winner."}</div>`;
   const L=$("rList"); L.parentNode.insertBefore(box,L);
   box.querySelector(".jq").onclick=()=>{ const n=box.querySelector(".jn"); n.hidden=!n.hidden; };
