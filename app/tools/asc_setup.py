@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fills App Store Connect for Budget Brawl from appstore/metadata.json, through the App Store Connect API. Safe to run again:
+"""Fills App Store Connect for Budget Wars from appstore/metadata.json, through the App Store Connect API. Safe to run again:
 every step looks first and only creates or changes what is missing or different. Each step prints a notice; a step
 that fails does not stop the others. Run it from GitHub Actions ("App Store Connect kurulum") or locally:
   ASC_KEY_ID=... ASC_ISSUER_ID=... ASC_KEY_P8="$(cat AuthKey_XXX.p8)" python3 app/tools/asc_setup.py [--only step,step]
@@ -89,7 +89,7 @@ def bundle():
     bid = M['bundleId']
     j = get('/v1/bundleIds?filter[identifier]=%s&limit=20' % bid)
     if any(b['attributes']['identifier'] == bid for b in j['data']): note('Bundle ID', '%s kayıtlı' % bid); return
-    post('/v1/bundleIds', {'data': {'type': 'bundleIds', 'attributes': {'identifier': bid, 'name': 'Budget Brawl', 'platform': 'IOS'}}})
+    post('/v1/bundleIds', {'data': {'type': 'bundleIds', 'attributes': {'identifier': bid, 'name': 'Budget Wars', 'platform': 'IOS'}}})
     note('Bundle ID', '%s kaydedildi (In-App Purchase varsayılan olarak açık)' % bid)
 
 
@@ -135,7 +135,7 @@ def app_info(app):
             note('Ad ve alt başlık', '%s: %s / %s' % (loc, v['name'], v['subtitle']))
         except ApiError as e: warn('Ad ve alt başlık %s' % loc, '%s (ad başka bir uygulamada kullanılıyorsa metadata.json içinde değiştir)' % e)
     # Age rating (Apple's 2025+ system: 4+ / 9+ / 13+ / 16+ / 18+). Every answer is written explicitly, matching what
-    # Budget Brawl really contains, so the result is 4+:
+    # Budget Wars really contains, so the result is 4+:
     #   advertising yes (AdMob; Apple lists Advertising under 4+), contests INFREQUENT (daily tasks and a mini-game high
     #   score = "achievement of personal goals", still 4+), no loot boxes (coins and gems can be bought, so nothing bought
     #   with them is random: every item is shown before it is bought, the shelter refresh is free on a timer, the
@@ -155,7 +155,7 @@ def app_info(app):
             'matureOrSuggestiveThemes': 'NONE', 'violenceCartoonOrFantasy': 'INFREQUENT_OR_MILD', 'violenceRealistic': 'NONE',
             'violenceRealisticProlongedGraphicOrSadistic': 'NONE',
         }
-        # never written: Made for Kids band (Budget Brawl is not in the Kids category), overrides, Korea/GRAC data, deprecated fields
+        # never written: Made for Kids band (Budget Wars is not in the Kids category), overrides, Korea/GRAC data, deprecated fields
         SKIP = {'kidsAgeBand', 'ageRatingOverride', 'ageRatingOverrideV2', 'koreaAgeRatingOverride', 'gracRatingClassificationNumber',
                 'developerAgeRatingInfoUrl', 'seventeenPlus'}
         LEVELS = {'NONE', 'INFREQUENT', 'FREQUENT', 'INFREQUENT_OR_MILD', 'FREQUENT_OR_INTENSE'}
@@ -177,7 +177,7 @@ def app_info(app):
             patch('/v1/ageRatingDeclarations/%s' % ar['id'], {'data': {'type': 'ageRatingDeclarations', 'id': ar['id'], 'attributes': attrs}})
         note('Yaş derecesi', '9+ hedefi: reklam Evet, yarışma Seyrek, kullanıcı içeriği Evet (Arena takma ad/başlık, filtre + bildir/engelle), çizgi film şiddeti Seyrek/Hafif, ganimet kutusu / kumar / sohbet Hayır')
         if unknown:
-            warn('Yaş derecesi', 'Bilinmeyen yeni sorular: %s. App Store Connect > Uygulama Bilgileri > Yaş Derecesi\'nden elle cevapla (Budget Brawl için hepsi Hayır/Yok).' % ', '.join(unknown))
+            warn('Yaş derecesi', 'Bilinmeyen yeni sorular: %s. App Store Connect > Uygulama Bilgileri > Yaş Derecesi\'nden elle cevapla (Budget Wars için hepsi Hayır/Yok).' % ', '.join(unknown))
             MANUAL.append('Yaş derecesi: yeni sorular (%s) elle "Hayır"' % ', '.join(unknown))
         MANUAL.append('Yaş derecesi: App Store Connect\'te hesaplanan derecenin 9+ olduğunu kontrol et; "Paylaşılan Konum" ve "Flört ve İlişkiler" (12 Ocak 2027\'ye kadar zorunlu) Hayır olmalı')
     except ApiError as e: warn('Yaş derecesi', '%s (App Store Connect > Uygulama Bilgileri > Yaş Derecesi elle doldurulmalı)' % e); MANUAL.append('Yaş derecesi anketi (reklam Evet, yarışma Seyrek, diğerleri Hayır/Yok)')

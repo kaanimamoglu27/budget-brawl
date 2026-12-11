@@ -1,4 +1,4 @@
-# Builds the Budget Brawl iOS app on a Mac in the cloud on every change to their app folders, without signing.
+# Builds the Budget Wars iOS app on a Mac in the cloud on every change to their app folders, without signing.
 # Shows that the Xcode projects compile; nothing is uploaded.
 name: iOS build check
 on:

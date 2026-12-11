@@ -1,6 +1,6 @@
 {
-  "appId": "com.flixtoys.budgetbrawl",
-  "appName": "Budget Brawl",
+  "appId": "com.flixtoys.budgetwars",
+  "appName": "Budget Wars",
   "webDir": "www",
   "backgroundColor": "#C93B28",
   "ios": { "contentInset": "never", "scrollEnabled": false, "backgroundColor": "#C93B28", "webContentsDebuggingEnabled": false, "preferredContentMode": "mobile", "allowsLinkPreview": false },

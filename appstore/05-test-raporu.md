@@ -1,4 +1,4 @@
-# Budget Brawl: test raporu (11 Aralık 2026)
+# Budget Wars: test raporu (11 Aralık 2026)
 
 ## Nasıl test edildi (dürüst özet)
 - **10.000 sentetik oyuncu:** Oyunun gerçek motoru üzerinde 10.000 tam oyun oynatıldı. Her oyuncuya ayrı özellikler verildi:
@@ -47,3 +47,9 @@ Cinsiyete göre anlamlı fark çıkmadı (kadın %13,0, erkek %13,6 elinde parç
 ## Açık kalanlar
 - Online eşleşme ve Arena'nın ortak veritabanı uygulamada sunucuya bağlanmalı (şu an bota düşüyor ve cihazdaki günlük düellolar gösteriliyor).
 - Gerçek AdMob kimlikleri, gizlilik ve şartlar sayfaları, paket kimliği onayı.
+
+## v26 ek düzeltmeler (11 Aralık, sahibin isteği)
+- Oyunun adı **Budget Wars** oldu (paket kimliği com.flixtoys.budgetwars).
+- Nadir / Sıradan / Efsane / "Kimse istemez" etiketleri ve parlamaları kaldırıldı.
+- Yiyeceklere yönelik yargılayıcı yazılar kaldırıldı: "🤢 Kimse istemez ama biri alacak", "Ananas + turşu olmaz", "Mide bulandırıcı", "Felaket Burger", "Kâbus Pizza" gibi. Bunların yerine nötr adlar geldi ("Cesur Burger", "Sıra Dışı Pizza"). Eksi puanlı kombolar kaldırıldı. "En kötüsü" oyunundaki tuvalet esprisi "Otelin yanında inşaat" oldu.
+- Nasıl oynanır artık tek ekran: gerçek oynanıştan 17 saniyelik sessiz video (TR/EN) ve 3 kısa adım.

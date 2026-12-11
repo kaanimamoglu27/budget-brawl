@@ -1,16 +1,16 @@
-# Budget Brawl: mağaza metinleri (TR + EN)
+# Budget Wars: mağaza metinleri (TR + EN)
 
 Karakter sayıları ölçüldü. Apple'ın anahtar kelime alanı 100 BAYT ile sınırlı; Türkçe harfler 2 bayt sayılır.
 
 ## Ad kararı
-- Marka: **Budget Brawl**. Mağazada bu adla başka uygulama yok. "Budget Bite" yemek planlama uygulamalarıyla, "Bid…" ile başlayan adlar depo müzayedesi oyunlarıyla çakışıyordu.
-- Paket kimliği önerisi: `com.flixtoys.budgetbrawl` (iOS ve Android'de aynı). Bir kez seçilince değiştirilemez, gönderimden önce onayla.
+- Marka: **Budget Wars**. Mağazada bu adla başka uygulama yok. "Budget Bite" yemek planlama uygulamalarıyla, "Bid…" ile başlayan adlar depo müzayedesi oyunlarıyla çakışıyordu.
+- Paket kimliği önerisi: `com.flixtoys.budgetwars` (iOS ve Android'de aynı). Bir kez seçilince değiştirilemez, gönderimden önce onayla.
 
 ## App Store (iOS)
 
 | Alan | TR | EN |
 |---|---|---|
-| Ad (30) | Budget Brawl: 20$ Açık Artırma (30) | Budget Brawl: $20 Bid Party (27) |
+| Ad (30) | Budget Wars: 20$ Açık Artırma (30) | Budget Wars: $20 Bid Party (27) |
 | Alt başlık (30) | En iyisini kur, oylamada kazan (30) | Outbid friends, build the best (30) |
 | Anahtar kelimeler (100 bayt) | parti,arkadaş,teklif,müzayede,burger,futbol,basketbol,bütçe,oylama,draft,kombin,meydan,online (97 bayt) | party,friends,bidding,draft,challenge,burger,football,basketball,vote,versus,multiplayer,outfit (95 bayt) |
 | Tanıtım metni (170) | Aynı bütçe, tek tek gelen parçalar, canlı teklif. Burgerden futbol takımına 28 oyun. Kim daha iyisini kurdu? Arkadaşların ya da Arena karar versin. | Same budget, one item at a time, live bids. 28 games from burgers to basketball. Who built it better? Let your friends or the Arena decide. |
@@ -73,14 +73,14 @@ Free to play with 2 games open in every group. One-time Premium removes ads and 
 From Flix Toys.
 
 ### Yenilikler (1.0.0)
-TR: Budget Brawl yayında! 28 oyun, Arena oylaması ve online eşleşme. İlk turda ne kurduğunu yorumlarda bekliyoruz.
-EN: Budget Brawl is here! 28 games, Arena voting and online matches.
+TR: Budget Wars yayında! 28 oyun, Arena oylaması ve online eşleşme. İlk turda ne kurduğunu yorumlarda bekliyoruz.
+EN: Budget Wars is here! 28 games, Arena voting and online matches.
 
 ## Google Play
 
 | Alan | TR | EN |
 |---|---|---|
-| Başlık (30) | Budget Brawl: 20$ Açık Artırma (30) | Budget Brawl: $20 Bid Party (27) |
+| Başlık (30) | Budget Wars: 20$ Açık Artırma (30) | Budget Wars: $20 Bid Party (27) |
 | Kısa açıklama (80) | Aynı bütçe, canlı açık artırma: arkadaşını geç, en iyi burgeri ya da takımı kur. (80) | Same budget, live auction: outbid friends and build the best burger or team. (76) |
 | Tam açıklama | iOS açıklamasının aynısı (Play'de uzun açıklama da aranır; "açık artırma", "parti oyunu", "arkadaşlarla" ifadeleri doğal biçimde geçiyor) | same as iOS |
 

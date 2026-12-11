@@ -1,4 +1,4 @@
-# Fills App Store Connect for Budget Brawl from appstore/metadata.json (bundle id, name, subtitle, categories, age rating,
+# Fills App Store Connect for Budget Wars from appstore/metadata.json (bundle id, name, subtitle, categories, age rating,
 # version texts, screenshots, review notes, in-app purchases with prices and review screenshots, free price,
 # TestFlight info and an internal tester group). Safe to run again. See README "App Store Connect".
 #   gh workflow run asc-setup.yml -R onatdenizsener/budget-brawl            (all steps)

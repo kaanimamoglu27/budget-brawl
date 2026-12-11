@@ -7,7 +7,7 @@
 - full screen: status and navigation bars hidden (swipe from the edge shows them briefly), black behind the game
 - launcher icon from the store icon (icon-1024.png): legacy icons and the adaptive-icon foreground
 - notification icon ic_stat_paty (white paw, Android draws it in iconColor), notifications permission listed
-Budget Brawl is portrait only, like the iPhone app."""
+Budget Wars is portrait only, like the iPhone app."""
 import json, os, pathlib, re
 from PIL import Image, ImageDraw
 app = pathlib.Path(__file__).resolve().parent.parent

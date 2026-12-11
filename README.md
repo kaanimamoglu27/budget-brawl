@@ -1,9 +1,9 @@
-# Budget Brawl
+# Budget Wars
 
 20 dolarlık açık artırma parti oyunu (Flix Toys). Herkesin bütçesi aynı; parçalar tek tek açık artırmaya çıkar, teklifler 1'er dolar artar. En iyi burgeri, takımı, kombini kim kurdu? Arkadaşlar ya da Arena oylar. Sporda skor tutulur.
 
 - Oyun: `index.html` + `img/` + `fonts/` (tek dosya, internetsiz çalışır)
-- Uygulama: `app/` (Capacitor 8, `com.flixtoys.budgetbrawl`, yalnızca iPhone, dikey; Android aynı klasör)
+- Uygulama: `app/` (Capacitor 8, `com.flixtoys.budgetwars`, yalnızca iPhone, dikey; Android aynı klasör)
 - Mağaza: `appstore/metadata.json` (TR + EN metinler, IAP), `appstore/screenshots/` (6,9"), `appstore/play/` (Play görselleri, tanıtım görseli, 512 simge)
 
 ## TestFlight

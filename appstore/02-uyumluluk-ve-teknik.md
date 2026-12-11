@@ -1,11 +1,11 @@
-# Budget Brawl: uyumluluk ve teknik kurulum
+# Budget Wars: uyumluluk ve teknik kurulum
 
 ## 1. Kimlikler (onay bekliyor)
 | | Değer |
 |---|---|
-| Paket kimliği (bundle id / applicationId) | `com.flixtoys.budgetbrawl` |
+| Paket kimliği (bundle id / applicationId) | `com.flixtoys.budgetwars` |
 | Sürüm | 1.0.0 (build 1) |
-| Premium IAP | `com.flixtoys.budgetbrawl.premium` (tüketilmeyen ürün, ₺149,99) |
+| Premium IAP | `com.flixtoys.budgetwars.premium` (tüketilmeyen ürün, ₺149,99) |
 | Gizlilik | https://flixgamestudios.com/privacy (şu an yer tutucu: sayfa yayında olmalı) |
 | Kullanım şartları | https://flixgamestudios.com/terms |
 | KVKK | https://flixtoysofficial.com/kvkk |
@@ -52,7 +52,7 @@ Arena'da başkalarının takma adı ve başlığı görünüyor. Bu yüzden App 
 - Kullanım şartlarında "kötüye kullanım yasak" maddesi
 
 ## 7. İnceleme notu (App Review Notes)
-> Budget Brawl is a party game. Players bid with an in-game virtual budget ($20, not real money) on items to build the best burger, team, outfit, etc. There is no real-money gambling, no prizes and no purchasable currency. The only IAP is a one-time Premium unlock (removes ads, unlocks all games). Restore Purchases is in Settings. Online play needs no login. Report/block is available on every Arena duel.
+> Budget Wars is a party game. Players bid with an in-game virtual budget ($20, not real money) on items to build the best burger, team, outfit, etc. There is no real-money gambling, no prizes and no purchasable currency. The only IAP is a one-time Premium unlock (removes ads, unlocks all games). Restore Purchases is in Settings. Online play needs no login. Report/block is available on every Arena duel.
 
 ## 8. Gönderim kontrol listesi
 - [ ] Paket kimliğini onayla, App Store Connect ve Play Console'da uygulama kaydını aç

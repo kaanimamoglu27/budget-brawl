@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prepares the iOS project after `npx cap add ios` / `npx cap sync ios`. Works on Mac, Linux and GitHub Actions.
-- locks Budget Brawl to portrait and makes it an iPhone-only app (no iPad screenshots needed)
+- locks Budget Wars to portrait and makes it an iPhone-only app (no iPad screenshots needed)
 - hides the status bar, declares no non-exempt encryption (skips the export-compliance question on every upload)
 - lets ProMotion iPhones run at 120 Hz
 - copies the app icon (store/icon-1024.png) and launch screen (store/acilis_ekrani.png)
@@ -20,7 +20,7 @@ pl['UIStatusBarHidden'] = True
 pl['UIViewControllerBasedStatusBarAppearance'] = False
 pl['ITSAppUsesNonExemptEncryption'] = False
 pl['CADisableMinimumFrameDurationOnPhone'] = True
-pl['CFBundleDisplayName'] = 'Budget Brawl'
+pl['CFBundleDisplayName'] = 'Budget Wars'
 pl['CFBundleDevelopmentRegion'] = 'tr'
 # AdMob ids: env (GitHub secrets) first, then www/ads-config.js. A malformed app id would crash the app at launch, so it is checked.
 ads_cfg = (app / 'www' / 'ads-config.js').read_text(encoding='utf-8')
@@ -65,7 +65,7 @@ with open(pl_path, 'wb') as f: plistlib.dump(pl, f)
 for lang, text in ATT_TEXT.items():
     d = ios / 'App' / ('%s.lproj' % lang); d.mkdir(exist_ok=True)
     esc = lambda t: t.replace('\\', '\\\\').replace('"', '\\"')
-    (d / 'InfoPlist.strings').write_text('"NSUserTrackingUsageDescription" = "%s";\n"CFBundleDisplayName" = "Budget Brawl";\n' % esc(text), encoding='utf-8')
+    (d / 'InfoPlist.strings').write_text('"NSUserTrackingUsageDescription" = "%s";\n"CFBundleDisplayName" = "Budget Wars";\n' % esc(text), encoding='utf-8')
 # App privacy manifest. The app's own code collects nothing and does not track; Google Mobile Ads / UMP ship their
 # own PrivacyInfo.xcprivacy (tracking domains and collected data), Capacitor too. UserDefaults (CA92.1: the app's
 # own settings) is declared so a plugin that stores a setting is always covered; declaring it does no harm.

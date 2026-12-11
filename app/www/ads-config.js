@@ -1,5 +1,5 @@
-/* Budget Brawl: AdMob ids (app only). Empty id = Google TEST ad (safe for TestFlight). Fill the real ids from AdMob
-   (apps.admob.com > Apps > Add app > iOS / Android "Budget Brawl" > ad units: Rewarded, Interstitial) or set the GitHub
+/* Budget Wars: AdMob ids (app only). Empty id = Google TEST ad (safe for TestFlight). Fill the real ids from AdMob
+   (apps.admob.com > Apps > Add app > iOS / Android "Budget Wars" > ad units: Rewarded, Interstitial) or set the GitHub
    secrets BB_ADMOB_APP_ID / BB_ADMOB_REWARDED_ID / BB_ADMOB_INTERSTITIAL_ID. tools/ads_audit.py reports REAL / TEST on every build.
    Pacing lives in the game: interstitial at most every 2nd finished game from the 2nd on, never with Premium; rewarded only
    when the player taps it (unlock a category for 24 h, 2x XP, daily chest). No banner. */

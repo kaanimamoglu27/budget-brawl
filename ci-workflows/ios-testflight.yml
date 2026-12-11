@@ -1,4 +1,4 @@
-# Builds, signs and uploads Budget Brawl to App Store Connect (TestFlight). No Mac needed.
+# Builds, signs and uploads Budget Wars to App Store Connect (TestFlight). No Mac needed.
 # Run it from the Actions tab ("iOS TestFlight" > Run workflow) or from any terminal:
 #   gh workflow run ios-testflight.yml -R onatdenizsener/budget-brawl -f version=1.0
 # Needs these repository secrets (Settings > Secrets and variables > Actions), the same values as in flix-kick-up:
@@ -10,7 +10,7 @@
 # Empty ids = Google TEST ads (fine for TestFlight). The 'Reklam ve yayın kontrolü' table in the run summary lists every
 # ad / release check (pass, warn, fail); a failed check stops the build.
 name: iOS TestFlight
-run-name: TestFlight Budget Brawl ${{ inputs.version || 'app/VERSION' }}
+run-name: TestFlight Budget Wars ${{ inputs.version || 'app/VERSION' }}
 on:
   workflow_dispatch:
     inputs:
@@ -148,7 +148,7 @@ jobs:
                   try: msg = json.load(e)['errors'][0].get('detail', '')
                   except Exception: msg = ''
                   return e.code, msg
-          bid = os.environ.get('BID') or 'com.flixtoys.budgetbrawl'
+          bid = os.environ.get('BID') or 'com.flixtoys.budgetwars'
           s, j = get('/v1/bundleIds?filter[identifier]=' + bid + '&limit=20')
           if s == 200:
               ids = [b for b in j['data'] if b['attributes']['identifier'] == bid]
@@ -197,4 +197,4 @@ jobs:
             echo "::error::Export failed. See 'Signing diagnostics' above and the Xcode distribution log."
             exit 1
           fi
-          echo "Uploaded Budget Brawl build $GITHUB_RUN_NUMBER (version $APP_VERSION). It appears in App Store Connect > TestFlight after Apple processes it."
+          echo "Uploaded Budget Wars build $GITHUB_RUN_NUMBER (version $APP_VERSION). It appears in App Store Connect > TestFlight after Apple processes it."

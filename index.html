@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Budget Brawl</title>
-<meta name="claude:search" content="Budget Brawl is a live auction party game for two phones. Both players get the same $20 budget and bid on one item at a time; each item you win is added to your build, such as a burger, pizza, ice cream cone, football team, dream house, car, holiday beach, superhero, space base or pets. Play against a bot, a random online opponent or a friend with a room code. Bold red sticker style; like the Instagram build it with $20 videos. Categories include football XI, basketball five, boxer, strongest animals and who-survives hero showdowns; Tinder-style Arena voting, profiles with friends, six languages, AdMob test ads.">
+<title>Budget Wars</title>
+<meta name="claude:search" content="Budget Wars is a live auction party game for two phones. Both players get the same $20 budget and bid on one item at a time; each item you win is added to your build, such as a burger, pizza, ice cream cone, football team, dream house, car, holiday beach, superhero, space base or pets. Play against a bot, a random online opponent or a friend with a room code. Bold red sticker style; like the Instagram build it with $20 videos. Categories include football XI, basketball five, boxer, strongest animals and who-survives hero showdowns; Tinder-style Arena voting, profiles with friends, six languages, AdMob test ads.">
 <style>
 @font-face{font-family:"Lilita One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lilita-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:"Lilita One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lilita-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -717,6 +717,20 @@ input.txt.bad{border-color:#d62828;background:#fff0ee}
 .swcard .swside .scenebox,.swcard .swside .stackbox{flex:0 1 auto!important;margin:0}
 .swcard .swside .stackbox{min-height:140px}
 .swcard .swside .pl2{font-size:11.5px;min-height:0}
+
+.stage .rbadge,.albi i{display:none!important}
+.stage.rar-leg,.stage.rar-rare,.stage.rar-com,.stage.rar-junk{box-shadow:0 3px 0 var(--ink)!important;background:var(--paper)!important;transform:none!important}
+.stage .spot:before{background:radial-gradient(#fff 0,#fff0 70%)!important;opacity:.6!important}
+.cchip.neg{display:none}
+
+.howv{display:flex;justify-content:center}
+.howv video{width:min(62vw,230px);aspect-ratio:9/16;border-radius:18px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:#C93B28;object-fit:cover}
+.howsteps{list-style:none;margin:4px 0 2px;padding:0;display:flex;flex-direction:column;gap:8px}
+.howsteps li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 10px}
+.howsteps .hn{font-size:24px;flex:none}
+.howsteps b{display:block;font-family:var(--disp);font-weight:800;font-size:16px;line-height:1.1}
+.howsteps small{display:block;font-size:13px;opacity:.8;line-height:1.3;margin-top:2px}
+@media (max-height:700px){.howv video{width:min(44vw,150px)}.howsteps li{padding:5px 8px}.howsteps small{font-size:12px}}
 </style>
 <link rel="icon" type="image/png" href="img/icon-180.png"><link rel="apple-touch-icon" href="img/icon-180.png"><meta name="theme-color" content="#C93B28">
 </head>
@@ -726,7 +740,7 @@ input.txt.bad{border-color:#d62828;background:#fff0ee}
 
 <div id="s-menu" class="screen on">
   <div class="row"><svg class="wob" width="52" height="52" viewBox="0 0 60 60"><polygon points="30,2 40,20 20,20" fill="#e8352b" stroke="#1B1020" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="38" r="20" fill="#e8352b" stroke="#1B1020" stroke-width="2.5"/><circle cx="23" cy="35" r="4.5" fill="#fff"/><circle cx="37" cy="35" r="4.5" fill="#fff"/><circle cx="24" cy="36" r="2" fill="#111"/><circle cx="38" cy="36" r="2" fill="#111"/><path d="M23 46 Q30 51 37 46" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-  <div><div class="disp outline" style="font-size:31px;line-height:1;white-space:nowrap">Budget Brawl</div><div class="mut" data-i18n="tagline">Aynı bütçe. Canlı açık artırma.</div></div>
+  <div><div class="disp outline" style="font-size:31px;line-height:1;white-space:nowrap">Budget Wars</div><div class="mut" data-i18n="tagline">Aynı bütçe. Canlı açık artırma.</div></div>
   <button class="mutebtn" id="bKey" aria-label="Kodla katıl" style="margin-left:auto">🔑</button><button class="mutebtn" id="bHelp" aria-label="Nasıl oynanır" style="margin-left:6px">❓</button><button class="mutebtn" id="bSet" aria-label="Ayarlar" style="margin-left:6px">⚙️</button><button class="mutebtn" id="bMute" aria-label="Ses" style="display:none">🔊</button></div>
   <div class="row"><button class="avbtn" id="bAv" aria-label="Profil"></button><input class="txt" id="inName" maxlength="12" placeholder="Adın" autocomplete="off"></div>
   <div class="lgrow" id="league"></div>
@@ -1626,7 +1640,7 @@ function nameOf(catKey,owned){
 }
 function burgerName(owned){
   if(!owned||!owned.length) return IT("Sade ")+"Burger";
-  if(owned.includes("pine")&&owned.includes("pickle")) return IT("Felaket Burger");
+  if(owned.includes("pine")&&owned.includes("pickle")) return IT("Cesur Burger");
   const cat=CATS.burger, o=owned.slice().sort((a,b)=>((lotOf(cat,b)||{p:0}).p)-((lotOf(cat,a)||{p:0}).p));
   const w=[]; o.map(id=>NAMEW[id]&&IT(NAMEW[id])).filter(Boolean).forEach(x=>{ if(w.length<2 && !w.some(y=>y.split(" ").some(t=>x.split(" ").includes(t)))) w.push(x); });
   const n=owned.length, tail=n>=8?IT("Canavar"):n>=6?IT("Kule"):"Burger";
@@ -1760,7 +1774,7 @@ function renderGame(){
   const _tr=LANG==="tr", soldTxt=S.res&&S.res.kind==="sold"?`${esc(P[S.res.winner].name)} ${_tr?"aldı!":"got it!"} $${S.res.amt}`:S.res&&S.res.kind==="forced"?`${esc(P[S.res.winner].name)} ${_tr?"mecburen aldı · bedava":"stuck with it · free"}`:(_tr?"Kimse almadı":"Nobody took it");
   const builds=P.map((p,i)=>`<div class="bcol ${i===0?"a":"b"}" data-i="${i}">${buildHTML(S.cat,p.owned,p.paid,fresh(i,p.owned))}<div class="bn">${i===mi?(LANG==="tr"?"Sen":"You"):esc(p.name)}</div><div class="bname">${esc(nameOf(S.cat,p.owned))}</div><div class="bmeta">${p.owned.length} ${LANG==="tr"?"malzeme":"items"} · $${(S.budget||BUDGET)-p.left}</div>${fresh(i,p.owned).length&&prev.phase!=="lobby"?`<div class="addchip">+ ${esc((lotOf(cat,fresh(i,p.owned)[0])||{n:""}).n)}</div>`:""}</div>`).join("");
   $("gameBox").innerHTML=`<div class="hud">${hud}</div>
-  <div class="stage rar-${rarity(cur).k}" style="--rc:${rarity(cur).c}"><div class="tur">${S.idx+1}/${S.order.length}</div><div class="rbadge">${rarity(cur).n}</div><div class="spot">${lotImg(cat,cur,prev.idx!==S.idx)}</div><div class="lname">${esc(cur.n)}</div>${lotSub(cat,cur)}<div class="stars">${cur.junk?"🤢 Kimse istemez ama biri alacak":""}</div>
+  <div class="stage rar-${rarity(cur).k}" style="--rc:${rarity(cur).c}"><div class="tur">${S.idx+1}/${S.order.length}</div><div class="rbadge">${rarity(cur).n}</div><div class="spot">${lotImg(cat,cur,prev.idx!==S.idx)}</div><div class="lname">${esc(cur.n)}</div>${lotSub(cat,cur)}<div class="stars"></div>
   ${sold?`<div class="soldst">${soldTxt}</div>`:`<div class="bida" id="bidAmt">$${bid.amt}</div><div class="bidby">${by}</div>`}
   <div class="tmr"><i id="tbar"></i></div></div>
   <div id="banner"></div>
@@ -1876,7 +1890,7 @@ async function share(){
     txt(i?"SAĞ":"SOL",cx,1470,96,i?"#36A9FF":"#FFC21A",1);
   }
   txt("Yorumlara yaz: SOL mu SAĞ mı?",540,1680,62,"#fff",1);
-  txt("Budget Brawl",540,1820,72,"#FFC21A",1);
+  txt("Budget Wars",540,1820,72,"#FFC21A",1);
   const blob=await new Promise(r=>c.toBlob(r,"image/png"));
   try{ const f=new File([blob],"budget-bite.png",{type:"image/png"}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:"Sence hangisi daha iyi?"}); return; } }catch(e){}
   $("ovBox").innerHTML=`<div class="disp" style="font-size:22px">Paylaşım kartı</div><img class="shimg" src="${URL.createObjectURL(blob)}" alt="Burger karşılaştırma kartı"><div style="font-size:13px">Görsele basılı tut, "Fotoğraflara kaydet" de. Sonra Instagram, TikTok ya da WhatsApp'ta paylaş.</div><button class="btn" id="ovClose">Tamam</button>`;
@@ -2248,7 +2262,7 @@ const TX={
  chooseLang:["Dilini seç","Choose your language","اختر لغتك","Choisis ta langue","Wähle deine Sprache","Elige tu idioma"],
  cont:["Devam","Continue","متابعة","Continuer","Weiter","Continuar"],
  privTitle:["Gizliliğin bizim için önemli","Your privacy matters","خصوصيتك مهمة","Ta vie privée compte","Deine Privatsphäre zählt","Tu privacidad importa"],
- privBody:["Budget Brawl ücretsizdir ve reklamlarla desteklenir. Flix Toys ve reklam ortağımız Google AdMob, reklam göstermek ve ölçmek için cihaz tanımlayıcılarını kullanabilir. Tercihini istediğin zaman Ayarlar'dan değiştirebilirsin.","Budget Brawl is free and supported by ads. Flix Toys and our ad partner Google AdMob may use device identifiers to show and measure ads. You can change this any time in Settings.","Budget Brawl مجانية ومدعومة بالإعلانات. قد تستخدم Flix Toys وشريكنا Google AdMob معرّفات الجهاز لعرض الإعلانات وقياسها. يمكنك تغيير ذلك في أي وقت من الإعدادات.","Budget Brawl est gratuit et financé par la publicité. Flix Toys et notre partenaire Google AdMob peuvent utiliser des identifiants de l'appareil pour afficher et mesurer les annonces. Modifiable à tout moment dans Réglages.","Budget Brawl ist kostenlos und werbefinanziert. Flix Toys und unser Partner Google AdMob können Geräte-IDs nutzen, um Werbung anzuzeigen und zu messen. Jederzeit in den Einstellungen änderbar.","Budget Brawl es gratis y tiene anuncios. Flix Toys y nuestro socio Google AdMob pueden usar identificadores del dispositivo para mostrar y medir anuncios. Puedes cambiarlo en Ajustes."],
+ privBody:["Budget Wars ücretsizdir ve reklamlarla desteklenir. Flix Toys ve reklam ortağımız Google AdMob, reklam göstermek ve ölçmek için cihaz tanımlayıcılarını kullanabilir. Tercihini istediğin zaman Ayarlar'dan değiştirebilirsin.","Budget Wars is free and supported by ads. Flix Toys and our ad partner Google AdMob may use device identifiers to show and measure ads. You can change this any time in Settings.","Budget Wars مجانية ومدعومة بالإعلانات. قد تستخدم Flix Toys وشريكنا Google AdMob معرّفات الجهاز لعرض الإعلانات وقياسها. يمكنك تغيير ذلك في أي وقت من الإعدادات.","Budget Wars est gratuit et financé par la publicité. Flix Toys et notre partenaire Google AdMob peuvent utiliser des identifiants de l'appareil pour afficher et mesurer les annonces. Modifiable à tout moment dans Réglages.","Budget Wars ist kostenlos und werbefinanziert. Flix Toys und unser Partner Google AdMob können Geräte-IDs nutzen, um Werbung anzuzeigen und zu messen. Jederzeit in den Einstellungen änderbar.","Budget Wars es gratis y tiene anuncios. Flix Toys y nuestro socio Google AdMob pueden usar identificadores del dispositivo para mostrar y medir anuncios. Puedes cambiarlo en Ajustes."],
  accept:["Kabul et","Accept","موافق","Accepter","Akzeptieren","Aceptar"],
  manage:["Seçenekleri yönet","Manage options","إدارة الخيارات","Gérer les options","Optionen verwalten","Gestionar opciones"],
  persAds:["Kişiselleştirilmiş reklamlar","Personalised ads","إعلانات مخصصة","Annonces personnalisées","Personalisierte Werbung","Anuncios personalizados"],
@@ -2685,7 +2699,7 @@ function openLocked(k){
   $("lkPrem").onclick=()=>openPremium();
 }
 function openPremium(){
-  $("ovBox").innerHTML=`<div class="premh">👑</div><div class="disp" style="font-size:26px;text-align:center">Budget Brawl Premium</div>
+  $("ovBox").innerHTML=`<div class="premh">👑</div><div class="disp" style="font-size:26px;text-align:center">Budget Wars Premium</div>
   <ul class="pl2"><li>✅ ${LANG==="tr"?"Tüm kategoriler ve alt kategoriler":"All categories"}</li><li>✅ ${LANG==="tr"?"Reklamsız oyun":"No ads"}</li><li>✅ ${LANG==="tr"?"Profilinde Premium rozeti":"Premium badge on your profile"}</li></ul>
   <button class="btn go" id="pmBuy">${t("buy")} · ₺149,99</button><button class="btn alt" id="pmRestore">${t("restore")}</button>
   <div style="font-size:11px;opacity:.7">${PLAT==="ios"?"Ödeme Apple Kimliği hesabından alınır.":"Ödeme Google Play hesabından alınır."} ${LANG==="tr"?"Tek seferlik satın alma, abonelik değildir.":"One-time purchase, not a subscription."} <a href="${LEGAL.terms}" target="_blank" rel="noopener">${t("terms")}</a> · <a href="${LEGAL.privacy}" target="_blank" rel="noopener">${t("privacy")}</a></div>
@@ -2770,7 +2784,7 @@ function renderProfile(){
     const rows=FRIENDS.slice().sort((a,b)=>b.w-a.w);
     B.innerHTML=`<div class="frow add"><input class="txt" id="fCode" placeholder="BB-12345" maxlength="8"><button class="btn" id="fAdd" style="width:auto;padding:10px 14px">${t("addFriend")}</button></div>`+rows.map((f,i)=>`<div class="frow"><span class="frk">${i+1}</span>${avatarSVG(f.av,40)}<span class="fnm"><b>${esc(f.name)}</b><small>${f.g} ${t("games")}${f.sample?` · ${t("sample")}`:""}</small></span><span class="fw"><b>${f.w}</b><small>🏟️ ${t("arenaWins")}</small></span></div>`).join("")+`<button class="btn" id="fInv">📨 ${t("invite")}</button>`;
     $("fAdd").onclick=()=>{ const c=($("fCode").value||"").trim().toUpperCase(); if(!/^BB-\d{5}$/.test(c)){ $("fCode").style.borderColor="#e8352b"; return; } FRIENDS.unshift({name:c,av:rndAv(),w:0,g:0}); LSS("bbFriends",FRIENDS); renderProfile(); sfx("sold"); };
-    $("fInv").onclick=async()=>{ const txt=(LANG==="tr"?"Budget Brawl'da benimle oyna! Kodum: ":"Play Budget Brawl with me! My code: ")+myCode(); try{ if(navigator.share) await navigator.share({text:txt}); else { await navigator.clipboard.writeText(txt); $("fInv").textContent="✓"; } }catch(e){} };
+    $("fInv").onclick=async()=>{ const txt=(LANG==="tr"?"Budget Wars'ta benimle oyna! Kodum: ":"Play Budget Wars with me! My code: ")+myCode(); try{ if(navigator.share) await navigator.share({text:txt}); else { await navigator.clipboard.writeText(txt); $("fInv").textContent="✓"; } }catch(e){} };
   }
   $("pBack").onclick=profDone; $("pOk").onclick=profDone; $("pSet").onclick=openSettings;
   $("ptLook").onclick=()=>{ PTAB="look"; renderProfile(); }; $("ptFr").onclick=()=>{ PTAB="fr"; renderProfile(); };
@@ -2789,7 +2803,7 @@ function openSettings(){
   <button class="mbtn" id="stHow"><span class="mi">❓</span><span><b>${t("how")}</b></span></button>
   <div class="legal"><a href="${LEGAL.privacy}" target="_blank" rel="noopener">${t("privacy")}</a><a href="${LEGAL.terms}" target="_blank" rel="noopener">${t("terms")}</a><a href="${LEGAL.kvkk}" target="_blank" rel="noopener">${t("kvkk")}</a></div>
   <button class="mbtn" id="stDel"><span class="mi">🗑️</span><span><b>${t("delData")}</b></span></button>
-  <div class="ver">Budget Brawl 1.0 (1.0.0) · © 2026 Flix Toys · Flix Game Studios<br>${LANG!=="tr"?t("contentNote"):""}</div>
+  <div class="ver">Budget Wars 1.0 (1.0.0) · © 2026 Flix Toys · Flix Game Studios<br>${LANG!=="tr"?t("contentNote"):""}</div>
   <button class="btn" id="ovClose">${t("close")}</button>`;
   $("ov").classList.add("on"); $("ovClose").onclick=()=>$("ov").classList.remove("on");
   document.querySelectorAll(".lng").forEach(b=>b.onclick=()=>{ LANG=b.dataset.l; try{localStorage.setItem("bbLang",LANG);}catch(e){} applyLang(); refreshMenus(); openSettings(); });
@@ -2806,7 +2820,7 @@ function openSettings(){
 const MASCOT=`<svg viewBox="0 0 60 60" class="masc"><polygon points="30,2 40,20 20,20" fill="#e8352b" stroke="#1B1020" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="38" r="20" fill="#e8352b" stroke="#1B1020" stroke-width="2.5"/><circle cx="23" cy="35" r="4.5" fill="#fff"/><circle cx="37" cy="35" r="4.5" fill="#fff"/><circle cx="24" cy="36" r="2" fill="#111"/><circle cx="38" cy="36" r="2" fill="#111"/><path d="M23 46 Q30 51 37 46" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
 function splash(cb){
   const o=document.createElement("div"); o.id="splash";
-  o.innerHTML=`<div class="sp1"><div class="spm">${MASCOT}</div><div class="spf">FLIX TOYS</div><div class="spp">${t("presents")}</div></div><div class="sp2"><div class="spl">Budget<br>Brawl</div><div class="spt">${t("tagline")}</div><div class="spb">${t("tapStart")}</div></div>`;
+  o.innerHTML=`<div class="sp1"><div class="spm">${MASCOT}</div><div class="spf">FLIX TOYS</div><div class="spp">${t("presents")}</div></div><div class="sp2"><div class="spl">Budget<br>Wars</div><div class="spt">${t("tagline")}</div><div class="spb">${t("tapStart")}</div></div>`;
   document.body.appendChild(o); let done=false;
   const go=()=>{ if(done) return; done=true; o.classList.add("out"); setTimeout(()=>{ o.remove(); cb(); },380); };
   setTimeout(()=>o.classList.add("s2"),1700);
@@ -2833,7 +2847,7 @@ function openATT(cb){
   if(PLAT!=="ios"||LS("bbATT",0)){ cb(); return; }
   $("ovBox").innerHTML=`<div style="font-size:46px;text-align:center">📱</div><div class="disp" style="font-size:23px;text-align:center">${t("attTitle")}</div><div style="font-size:13px;text-align:center">${t("attBody")}</div><button class="btn go" id="atOk">${t("cont")}</button>`;
   $("ov").classList.add("on");
-  $("atOk").onclick=()=>{ $("ovBox").innerHTML=`<div class="attsys"><b>"Budget Brawl" ${LANG==="tr"?"diğer şirketlerin uygulama ve web sitelerindeki etkinliğinizi izlemek için izin istiyor":"would like permission to track your activity across other companies' apps and websites"}</b><small>${LANG==="tr"?"Verileriniz size daha alakalı reklamlar göstermek için kullanılacak.":"Your data will be used to deliver more relevant ads."}</small><button id="at1">${LANG==="tr"?"Uygulamadan izlememesini iste":"Ask App Not to Track"}</button><button id="at2">${LANG==="tr"?"İzin Ver":"Allow"}</button></div><div style="font-size:10px;opacity:.6;text-align:center">iOS ATT · mock</div>`;
+  $("atOk").onclick=()=>{ $("ovBox").innerHTML=`<div class="attsys"><b>"Budget Wars" ${LANG==="tr"?"diğer şirketlerin uygulama ve web sitelerindeki etkinliğinizi izlemek için izin istiyor":"would like permission to track your activity across other companies' apps and websites"}</b><small>${LANG==="tr"?"Verileriniz size daha alakalı reklamlar göstermek için kullanılacak.":"Your data will be used to deliver more relevant ads."}</small><button id="at1">${LANG==="tr"?"Uygulamadan izlememesini iste":"Ask App Not to Track"}</button><button id="at2">${LANG==="tr"?"İzin Ver":"Allow"}</button></div><div style="font-size:10px;opacity:.6;text-align:center">iOS ATT · mock</div>`;
     const d=v=>{ LSS("bbATT",v); $("ov").classList.remove("on"); cb(); }; $("at1").onclick=()=>d(1); $("at2").onclick=()=>d(2); };
 }
 const HOWS=[["💰","h1t","h1"],["🔨","h2t","h2"],["🍍","h3t","h3"],["🏟️","h4t","h4"]];
@@ -3171,8 +3185,8 @@ function nameVal(def){ const v=(MYNAME||$("inName").value||"").trim().slice(0,12
 function maybeReview(){
   if(LS("bbReview",0)||STAT.g<3) return; LSS("bbReview",Date.now());
   const ios=PLAT==="ios";
-  $("ovBox").innerHTML=ios?`<div class="rvsys"><div class="rvic">${MASCOT}</div><b>${LANG==="tr"?"Budget Brawl'dan keyif alıyor musun?":"Enjoying Budget Brawl?"}</b><small>${LANG==="tr"?"App Store'da puan vermek için bir yıldıza dokun.":"Tap a star to rate it on the App Store."}</small><div class="rvst">${[1,2,3,4,5].map(i=>`<button data-s="${i}" aria-label="${i}">☆</button>`).join("")}</div><div class="rvbt"><button id="rvNo">${LANG==="tr"?"Şimdi Değil":"Not Now"}</button></div></div><div class="mockn">SKStoreReviewController · mock</div>`
-   :`<div class="gpsys"><div class="gph"><span class="rvic">${MASCOT}</span><span><b>Budget Brawl</b><small>Flix Toys</small></span></div><b>${LANG==="tr"?"Bu uygulamayı puanla":"Rate this app"}</b><small>${LANG==="tr"?"Düşüncelerini başkalarına anlat":"Tell others what you think"}</small><div class="rvst">${[1,2,3,4,5].map(i=>`<button data-s="${i}" aria-label="${i}">☆</button>`).join("")}</div><div class="rvbt"><button id="rvNo">${LANG==="tr"?"Şimdi değil":"Not now"}</button></div></div><div class="mockn">Play In-App Review · mock</div>`;
+  $("ovBox").innerHTML=ios?`<div class="rvsys"><div class="rvic">${MASCOT}</div><b>${LANG==="tr"?"Budget Wars'tan keyif alıyor musun?":"Enjoying Budget Wars?"}</b><small>${LANG==="tr"?"App Store'da puan vermek için bir yıldıza dokun.":"Tap a star to rate it on the App Store."}</small><div class="rvst">${[1,2,3,4,5].map(i=>`<button data-s="${i}" aria-label="${i}">☆</button>`).join("")}</div><div class="rvbt"><button id="rvNo">${LANG==="tr"?"Şimdi Değil":"Not Now"}</button></div></div><div class="mockn">SKStoreReviewController · mock</div>`
+   :`<div class="gpsys"><div class="gph"><span class="rvic">${MASCOT}</span><span><b>Budget Wars</b><small>Flix Toys</small></span></div><b>${LANG==="tr"?"Bu uygulamayı puanla":"Rate this app"}</b><small>${LANG==="tr"?"Düşüncelerini başkalarına anlat":"Tell others what you think"}</small><div class="rvst">${[1,2,3,4,5].map(i=>`<button data-s="${i}" aria-label="${i}">☆</button>`).join("")}</div><div class="rvbt"><button id="rvNo">${LANG==="tr"?"Şimdi değil":"Not now"}</button></div></div><div class="mockn">Play In-App Review · mock</div>`;
   $("ov").classList.add("on");
   $("ovBox").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ const n=+b.dataset.s; $("ovBox").querySelectorAll("[data-s]").forEach(x=>x.textContent=+x.dataset.s<=n?"★":"☆"); setTimeout(()=>{ $("ov").classList.remove("on"); },700); });
   $("rvNo").onclick=()=>$("ov").classList.remove("on");
@@ -3287,6 +3301,31 @@ function addHints25(){
 }
 const _render25=render;
 render=function(){ const r=_render25.apply(this,arguments); try{ addHints25(); }catch(e){} return r; };
+
+/* ===== v26: kimseyi kırmayalım: nadirlik etiketleri yok, "iğrenç / olmaz" yargıları yok ===== */
+(function(){
+  const REN={"Felaket Burger":"Cesur Burger","Kâbus Pizza":"Sıra Dışı Pizza","Felaket Külah":"Cesur Külah","Garip Kahvaltı":"Sıra Dışı Kahvaltı","Karıncalı Piknik":"Doğa Pikniği"};
+  for(const k in CATS){ const c=CATS[k];
+    if(c.syn) c.syn=c.syn.filter(x=>x[2]>0);
+    if(c.bad&&REN[c.bad[2]]) c.bad[2]=REN[c.bad[2]];
+    (c.lots||[]).forEach(l=>{ if(l.id==="poo"){ l.n="Otelin yanında inşaat"; if(l.e) l.e="x_speaker"; } });
+  }
+})();
+Object.assign(ITEN,{"Cesur Burger":"Bold Burger","Sıra Dışı Pizza":"Unusual Pizza","Cesur Külah":"Bold Cone","Sıra Dışı Kahvaltı":"Unusual Breakfast","Doğa Pikniği":"Nature Picnic","Otelin yanında inşaat":"Construction next to the hotel"});
+
+/* ===== v26: nasil oynanir: tek ekran, gercek oynanis videosu + 3 adim ===== */
+openHow=function(cb){
+  const tr=LANG==="tr";
+  const st=tr?[["💰","Herkesin bütçesi aynı","Sen de rakibin de 20$ ile başlarsınız."],["🔨","Parçalar tek tek satılır","Teklif ver ya da pas geç. En yüksek teklifi veren alır."],["🏆","En iyisini kim kurdu?","Arkadaşların ya da Arena oylar. Sporda skor tutulur."]]
+             :[["💰","Same budget for everyone","You and your rival both start with $20."],["🔨","Items go up one by one","Bid or pass. The highest bid wins the item."],["🏆","Who built it best?","Friends or the Arena vote. Sports keep score."]];
+  $("ovBox").innerHTML=`<div class="disp" style="font-size:24px;text-align:center">${t("how")}</div>
+  <div class="howv"><video src="img/howto_${tr?"tr":"en"}.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video></div>
+  <ol class="howsteps">${st.map(([i,h,b],k)=>`<li><span class="hn">${i}</span><span><b>${h}</b><small>${b}</small></span></li>`).join("")}</ol>
+  <button class="btn go" id="hwN">${t("letsgo")}</button>`;
+  $("ov").classList.add("on");
+  const v=$("ovBox").querySelector("video"); if(v){ v.muted=true; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }
+  $("hwN").onclick=()=>{ LSS("bbIntro2",1); try{localStorage.setItem("bbIntro","1");}catch(e){} $("ov").classList.remove("on"); cb&&cb(); };
+};
 
 window.__bb={worstSVG,outfitSVG,sportResult,claimName,badName,maybeReview,boxerSVG,isUnlocked,openSettings,openProfile,openLocked,showInterstitial,showRewarded,get DAILY(){return DAILY;},setLang:(l)=>{LANG=l;applyLang();refreshMenus();},buildHTMLx:(k,o)=>buildHTML(k,o,{},[]),stackHTMLx:(o)=>stackHTML(o,[]),stackGeo,share,quickMatch,flyTo,render,CATS,mkLobby,mkPlayer,beginGame,tick,act,sell,botMax,scoreOf,valueOf,get S(){return S;},get role(){return role;},get code(){return code;},get sel(){return sel;},T_OPEN,T_BID,T_SOLD};
 let firstAv=false; try{ firstAv=!localStorage.getItem("bbAv"); }catch(e){}

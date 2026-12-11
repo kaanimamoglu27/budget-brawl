@@ -1,4 +1,4 @@
-/* Budget Brawl native bridge (Capacitor 8). The game calls window.FlixNative.{buy, restore, price, flush, haptic, notify}.
+/* Budget Wars native bridge (Capacitor 8). The game calls window.FlixNative.{buy, restore, price, flush, haptic, notify}.
    On the web this file does nothing and the Premium purchase runs as a clearly marked demo.
    In the iOS / Android app it connects to:
      - cordova-plugin-purchase (CdvPurchase v13): App Store / Google Play in-app purchases

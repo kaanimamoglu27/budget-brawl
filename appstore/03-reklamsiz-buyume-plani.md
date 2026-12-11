@@ -1,4 +1,4 @@
-# Budget Brawl: reklam bütçesi olmadan çıkış planı
+# Budget Wars: reklam bütçesi olmadan çıkış planı
 
 ## Neden umut verici
 "20 dolarla en iyi X'i kur" videoları Instagram, TikTok ve YouTube'da zaten çok izleniyor. Roblox'ta aynı fikri işleyen oyunlar var, ama App Store ve Play'de bu formatta bir parti oyunu yok. Formatın kendisi tanıtım işini görüyor: her tur kendi başına kısa bir video. Bizim işimiz o videoları çoğaltmak.
@@ -26,7 +26,7 @@
    - **Online eşleşme:** 10 saniyede kimse gelmezse bot. Boş oyun hissi yok.
 
 4. **Flix ekosistemi (bedava trafik)**
-   - Diğer Flix oyunlarının (Kick Up, Bomba, Jump, Arkana…) bitiş ekranına bir kez "Yeni: Budget Brawl" kartı.
+   - Diğer Flix oyunlarının (Kick Up, Bomba, Jump, Arkana…) bitiş ekranına bir kez "Yeni: Budget Wars" kartı.
    - Flix Toys ürün paketlerine QR kart: "20 dolarla oyuncak odanı kur", ön kayıt linki.
    - Flix Toys Instagram/TikTok'ta çıkış haftası sabitlenmiş video + bio linki.
 
@@ -44,4 +44,4 @@
 Mağaza sayfası görüntüleme → indirme oranı (hedef >%30), 1. gün geri dönüş (hedef >%35), tur başına paylaşım, Arena oyu/kullanıcı, puan ortalaması (>4,5), Play çökme oranı (<%1). Kesin arama hacmi ve sıralama ücretli araç olmadan bilinemez; App Store Connect ve Play Console'daki arama terimi raporlarına çıkıştan sonra bakacağız.
 
 ## Apple öne çıkarma başvuru metni (EN, 1.000 karakter sınırı)
-> Budget Brawl turns the viral "build the best X with $20" videos into a live party game. Every player gets the same $20, items appear one at a time and friends outbid each other $1 at a time to build the best burger, football XI, outfit or even the "least bad" holiday. 28 games in 8 groups, an Arena where people swipe to vote on each other's builds, online play with no login, and English and Turkish content with menus in four more languages including Arabic (RTL). Made by Flix Toys, a small Turkish studio, it features our mascot and is built for short sessions with friends on the couch or online. Launching in Türkiye and worldwide with planned In-App Events (Burger Week, Derby Draft, New Year Feast).
+> Budget Wars turns the viral "build the best X with $20" videos into a live party game. Every player gets the same $20, items appear one at a time and friends outbid each other $1 at a time to build the best burger, football XI, outfit or even the "least bad" holiday. 28 games in 8 groups, an Arena where people swipe to vote on each other's builds, online play with no login, and English and Turkish content with menus in four more languages including Arabic (RTL). Made by Flix Toys, a small Turkish studio, it features our mascot and is built for short sessions with friends on the couch or online. Launching in Türkiye and worldwide with planned In-App Events (Burger Week, Derby Draft, New Year Feast).

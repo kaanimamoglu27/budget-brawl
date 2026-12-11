@@ -1,4 +1,4 @@
-/* Budget Brawl ad service (Capacitor 8 + @capacitor-community/admob). Ids and switches: ads-config.js.
+/* Budget Wars ad service (Capacitor 8 + @capacitor-community/admob). Ids and switches: ads-config.js.
    Defines window.FlixAds only inside the iOS / Android app; in a browser or on GitHub Pages it does nothing
    (the game then uses its own FLIX toy ad), so no AdMob call can ever fail there.
    The game calls:
