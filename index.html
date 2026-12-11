@@ -758,6 +758,14 @@ input.txt.bad{border-color:#d62828;background:#fff0ee}
 .hw5{font-size:90px;text-align:center;padding:10px 0;animation:hwp 1.4s ease-in-out infinite}
 #ctiles>.ctile:last-child:nth-child(even){grid-column:1/-1}
 #ctiles>.ctile:last-child:nth-child(even) .stackbox,#ctiles>.ctile:last-child:nth-child(even) .scenebox{max-height:150px}
+.rrow.mine{outline:3px solid var(--sun);outline-offset:-3px}
+.crownb.lv{font-size:16px;background:#36C45A;color:#fff;border-radius:99px;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.trow.me{outline:3px solid var(--sun);outline-offset:-3px}
+.tsep{text-align:center;opacity:.6;font-weight:800}
+.judge{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:8px 10px;margin:8px 0}
+.judge .jh{font-family:var(--disp);font-size:17px;display:flex;align-items:center;gap:6px}.judge .jq{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-weight:900}
+.judge table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}.judge th,.judge td{text-align:right;padding:2px 4px}.judge th:first-child,.judge td:first-child{text-align:left}
+.judge .jt td{font-weight:900;font-size:15px;border-top:2px solid var(--ink)}.judge .jn{font-size:12px;margin-top:6px;line-height:1.35}
 </style>
 <link rel="icon" type="image/png" href="img/icon-180.png"><link rel="apple-touch-icon" href="img/icon-180.png"><meta name="theme-color" content="#C93B28">
 </head>
@@ -1074,7 +1082,7 @@ Object.assign(HERO.items,{
  hero3:{L:"f",d:(o)=>{ const L=HL(o); return `<g><path d="M96 ${81+L}L200 ${44+L}M106 ${81+L}L200 ${54+L}" stroke="#ff2d2d" stroke-width="5" opacity=".45" stroke-linecap="round"/><path d="M96 ${81+L}L200 ${44+L}M106 ${81+L}L200 ${54+L}" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="96" cy="${81+L}" r="3" fill="#ff2d2d"/><circle cx="106" cy="${81+L}" r="3" fill="#ff2d2d"/><circle cx="194" cy="${49+L}" r="9" fill="#ffd43b" opacity=".85"/><circle cx="194" cy="${49+L}" r="4" fill="#fff"/></g>`; }},
  hero4:{L:"b",d:(o)=>`<ellipse cx="100" cy="110" rx="52" ry="70" fill="#7fd8ff" opacity=".18"/><ellipse cx="100" cy="186" rx="60" ry="10" fill="#e6f9ff" stroke="#7fd8ff" stroke-width="2"/>${[[66,186,10],[80,184,14],[96,188,9],[112,183,15],[130,186,11],[54,188,7],[144,188,8]].map(([x,yy,h])=>`<path d="M${x-5} ${yy+4}l5 -${h}l5 ${h}z" fill="#bfefff" stroke="#5ab8e8" stroke-width="1"/>`).join("")}<g stroke="#bfefff" stroke-width="1.6">${[[70,HL(o)+138]].map(([x,yy])=>`<path d="M${x-8} ${yy}h16M${x} ${yy-8}v16M${x-6} ${yy-6}l12 12M${x+6} ${yy-6}l-12 12"/>`).join("")}</g>`},
  hero5:{L:"f",d:(o)=>{ const L=HL(o), fl=(x,yy)=>`<g transform="translate(${x} ${yy}) scale(1.7) translate(${-x} ${-yy})"><path d="M${x-9} ${yy+4}q-2-14 6-20 0 8 5 8 0-10 8-14-2 12 4 18 2 6-4 10h-14q-5-2-5-2z" fill="#ff8a1f" opacity=".95"/><path d="M${x-4} ${yy+4}q-1-8 4-12 0 6 4 6 2 4-1 7z" fill="#ffd43b"/></g>`; return fl(70,134+L)+fl(132,68+L); }},
- hero6:{L:"b",d:()=>`<rect width="200" height="200" fill="#fff" opacity=".12"/>${[[30,0,1],[168,0,-1],[60,0,1]].map(([x,yy,d],i)=>`<path d="M${x} 0l${8*d} 34-${12*d} 4 ${14*d} 40-${10*d} 4 ${12*d} 46" fill="none" stroke="#fff6a8" stroke-width="${i===2?3:5}" stroke-linejoin="round" opacity=".95"/><path d="M${x} 0l${8*d} 34-${12*d} 4 ${14*d} 40-${10*d} 4 ${12*d} 46" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`).join("")}`},
+ hero6:{L:"b",d:()=>`<rect width="200" height="200" fill="#fff" opacity=".12"/>${[[30,0,1],[168,0,-1],[60,0,1]].map(([x,yy,d],i)=>`<path d="M${x} 0l${8*d} 34 ${-12*d} 4 ${14*d} 40 ${-10*d} 4 ${12*d} 46" fill="none" stroke="#fff6a8" stroke-width="${i===2?3:5}" stroke-linejoin="round" opacity=".95"/><path d="M${x} 0l${8*d} 34 ${-12*d} 4 ${14*d} 40 ${-10*d} 4 ${12*d} 46" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`).join("")}`},
  hero7:{L:"b",d:(o)=>{ const L=HL(o), cy=96+L; return `<g opacity=".7"><circle cx="100" cy="${cy}" r="62" fill="#fff6d6" opacity=".25" stroke="url(#gGold)" stroke-width="5"/>${Array.from({length:12},(_,i)=>{ const a=i/12*Math.PI*2; return `<path d="M${100+Math.cos(a)*54} ${cy+Math.sin(a)*54}L${100+Math.cos(a)*60} ${cy+Math.sin(a)*60}" stroke="#ffd43b" stroke-width="3"/>`; }).join("")}<path d="M100 ${cy}V${cy-46}M100 ${cy}l32 18" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/></g>`; }},
  hero8:{L:"f",d:()=>""},
  hero9:{L:"f",d:(o)=>{ const L=HL(o); return [22,30,38].map((r,i)=>`<path d="M${100-r} ${80+L-r*.2}a${r} ${r} 0 0 1 ${r*2} 0" fill="none" stroke="#ff6bd6" stroke-width="${2.4-i*.5}" opacity="${.9-i*.25}"/>`).join(""); }},
@@ -1662,7 +1670,7 @@ function nameOf(catKey,owned){
   if(!owned||!owned.length) return IT("Sade ")+cat.noun;
   if(cat.bad&&cat.bad.every((x,i)=>i>1||owned.includes(x))) return cat.bad[2];
   const o=owned.map(id=>lotOf(cat,id)).filter(l=>l&&l.a).sort((a,b)=>b.p-a.p).slice(0,2).map(l=>l.a).filter((x,i,arr)=>arr.indexOf(x)===i);
-  const n=owned.length, pre=n>=8?IT("Efsane "):n>=6?IT("Süper "):"";
+  const n=owned.length, pre=n>=8?"Mega ":n>=6?IT("Süper "):"";
   return (pre+o.join(" ")+" "+cat.noun).trim();
 }
 function burgerName(owned){
@@ -2123,7 +2131,7 @@ async function cast(d,side,dir){
 const REACT=["🔥","😂","🤤","🤢"];
 let LR=[]; try{ LR=JSON.parse(localStorage.getItem("bbLR")||"[]"); }catch(e){}
 function allReacts(){ return AR.reacts.concat(LR); }
-function reactCnt(id){ const c=[0,0,0,0]; const sd=allDuels().find(x=>x.id===id); if(sd&&sd.seed){ const h=hn(id); c[0]=h%9; c[1]=(h>>4)%6; c[2]=(h>>8)%5; c[3]=(h>>12)%3; } allReacts().forEach(r=>{ if(r.d===id){ const k=REACT.indexOf(r.r); if(k>=0) c[k]++; } }); return c; }
+function reactCnt(id){ const c=[0,0,0,0]; const sd=allDuels().find(x=>x.id===id); if(sd&&sd.seed){ const h=hn(id); const u=h>>>0; c[0]=u%9; c[1]=(u>>>4)%6; c[2]=(u>>>8)%5; c[3]=(u>>>12)%4; } allReacts().forEach(r=>{ if(r.d===id){ const k=REACT.indexOf(r.r); if(k>=0) c[k]++; } }); return c; }
 function myReact(id){ const r=allReacts().filter(x=>x.d===id&&x.u===ME()).sort((a,b)=>b.t-a.t)[0]; return r?r.r:""; }
 async function doReact(id,r){
   const v={d:id,u:ME(),r,t:Date.now()}; const d=allDuels().find(x=>x.id===id);
@@ -2164,7 +2172,7 @@ $("arBody").addEventListener("click",e=>{
 });
 function openPost(){
   if(!S||S.phase!=="end") return;
-  if(!DB||!UID){ $("shareOut").textContent="Arena şu an kapalı: sayfayı Claude hesabınla açman gerekiyor."; return; }
+  if(!DB||!UID){ $("shareOut").textContent=LANG==="tr"?"Arenaya bağlanılamadı. İnternetini kontrol edip tekrar dene.":"Couldn't reach the Arena. Check your connection and try again."; return; }
   $("ovBox").innerHTML=`<div class="disp" style="font-size:24px">Arenaya gönder</div>
   <div class="pv">${S.players.map(p=>`<div class="pvc">${buildHTML(S.cat,p.owned,p.paid,[])}<div class="nm">${esc(p.name)}</div></div>`).join("")}</div>
   <input class="txt" id="pcap" maxlength="40" placeholder="Başlık yaz (isteğe bağlı)">
@@ -2927,7 +2935,7 @@ function seedDuels(){
     const nm=SEEDN2[(i+day)%SEEDN2.length];
     const av=k=>({c:hn("c"+i+k+day)%8,e:hn("e"+i+k+day)%5,m:hn("m"+i+k+day)%5,h:hn("h"+i+k+day)%8,a:hn("a"+i+k+day)%5});
     const mk=(n,k)=>({name:n,av:av(k),owned:pick(),paid:{},total:0});
-    return {id:"seed"+day+"_"+i,cat,cap:"",t:t0-(i*23+5)*60000,by:"seed",seed:1,a:mk(nm[0],"a"),b:mk(nm[1],"b"),base:[6+hn("ba"+i+day)%40,6+hn("bb"+i+day)%40]};
+    return {id:"seed"+day+"_"+i,cat,cap:"",t:t0-(i*67+5)*60000,by:"seed",seed:1,a:mk(nm[0],"a"),b:mk(nm[1],"b"),base:[6+hn("ba"+i+day)%40,6+hn("bb"+i+day)%40]};
   }); return SEEDS;
 }
 function renderVote(B){
@@ -3036,6 +3044,7 @@ function sportResult(S){
   let sc;
   if(S.cat==="basketball"){ const f=(x)=>Math.max(68,Math.round(60+x.v*.22+R()*8)); let a=f(A), b=f(B); if((a>b)!==(w===0)) [a,b]=[b,a]; if(a===b) w===0?a++:b++; sc=[a,b]; }
   else if(S.cat==="football"){ const f=(x)=>Math.max(0,Math.round(x.v/45+R()*1.2)); let a=f(A), b=f(B); if(a===b){ w===0?a++:b++; } if((a>b)!==(w===0)) [a,b]=[b,a]; sc=[a,b]; }
+  const e0=!S.players[0].owned.length, e1=!S.players[1].owned.length; if(sc&&typeof sc[0]==="number"&&(e0||e1)){ if(e0) sc[0]=0; if(e1) sc[1]=0; if(sc[0]===sc[1]) sc[w]=S.cat==="basketball"?2:1; }
   else { const r=1+Math.floor(R()*12); sc=[w===0?"KO":"—",w===1?"KO":"—"]; sc.round=r; }
   return {w,sc,A,B};
 }
@@ -3478,6 +3487,76 @@ openHow=function(cb){
     if($("hwS")) $("hwS").onclick=end;
   };
   $("ov").classList.add("on"); R();
+};
+
+/* ===== v28: Arena gelistirme ===== */
+REACT[3]="😍";
+const TRA=(a,b)=>LANG==="tr"?a:b;
+function arenaRules(){
+  const tr=LANG==="tr";
+  const st=tr?[["📤","Oyunu bitir, Arenaya gönder","Kurduğun şey rakibininkiyle yan yana konur."],["⏳","24 saat oylanır","Herkes iki taraftan birini seçer. 🔥 Süper oy 2 sayılır (günde 3 hak)."],["👑","Çok oy alan kazanır","Süre bitince en çok oyu alan düelloyu kazanır, Liderler'e işlenir."],["🎯","Sen de puan kazan","Çoğunlukla aynı tarafı seçersen isabet serin artar. Günde 15 oy = 🎁 sandık."]]
+            :[["📤","Finish a game, post it","Your build goes side by side with your rival's."],["⏳","Voting lasts 24 hours","Everyone picks one side. 🔥 Super votes count twice (3 a day)."],["👑","Most votes wins","When time is up, the side with more votes wins and goes to Leaders."],["🎯","Earn as a voter","Pick the same side as the crowd to grow your streak. 15 votes a day = 🎁 chest."]];
+  $("ovBox").innerHTML=`<div class="disp" style="font-size:24px;text-align:center">🏟️ ${tr?"Arena nasıl işler?":"How the Arena works"}</div><ol class="howsteps">${st.map(([i,h,b])=>`<li><span class="hn">${i}</span><span><b>${h}</b><small>${b}</small></span></li>`).join("")}</ol><button class="btn go" id="ovClose">${t("ok")}</button>`;
+  $("ov").classList.add("on"); $("ovClose").onclick=()=>$("ov").classList.remove("on");
+}
+(function(){ const r=document.querySelector("#s-arena .row"); if(r&&!$("arHelp")){ const b=document.createElement("button"); b.className="mutebtn"; b.id="arHelp"; b.setAttribute("aria-label","?"); b.textContent="?"; b.style.marginLeft="auto"; b.onclick=arenaRules; r.insertBefore(b,$("bMute2")); $("bMute2").style.marginLeft="8px"; } })();
+const _arOpen28=arenaOpen;
+arenaOpen=function(){ _arOpen28(); const m=document.querySelector("#s-arena > .mut"); if(m) m.textContent=TRA("Kurduğunu Arenaya gönder. 24 saat oylanır, çok oy alan kazanır.","Post your build. Voting lasts 24 hours; most votes wins."); try{ if(!LS("bbArRules",0)){ LSS("bbArRules",1); arenaRules(); } }catch(e){} };
+function isMine(d,k){ const p=d[k]; return !!(p&&p.me&&d.by===UID&&UID); }
+duelRow=function(d){
+  const c=cnt(d.id), tot=c.a+c.b, pa=tot?Math.round(c.a/tot*100):50, ended=d.t+DAY<=Date.now(), mv=myVote(d.id), mine=d.by===UID;
+  const show=ended||mv||mine, lead=tot?(c.a>c.b?"a":c.b>c.a?"b":""):"";
+  const C=CATS[d.cat]||CATS.burger;
+  const side=k=>{ const p=d[k], win=ended&&lead===k, lv=!ended&&show&&lead===k; return `<div class="one${win?" won":""}${mv&&mv.p===k?" pick":""}">${win?'<div class="crownb">👑</div>':lv?'<div class="crownb lv">⬆</div>':""}${buildHTML(d.cat||"burger",p.owned||[],p.paid||{},[])}<div class="nm">${esc(p.name)}</div><div class="bn3">${esc(nameOf(d.cat||"burger",p.owned||[]))}</div>${!show?`<button class="vbtn" data-vd2="${esc(d.id)}" data-vs="${k}">${TRA("Bunu seç","Pick this")}</button>`:""}</div>`; };
+  const rc=reactCnt(d.id), my=myReact(d.id);
+  const st=ended?TRA("Bitti","Ended"):left(d).replace("sa","sa").replace(" kaldı",TRA(" kaldı"," left"));
+  const res=ended?(lead?TRA("Kazanan: ","Winner: ")+esc(d[lead].name):TRA("Berabere","Draw")):(lead?esc(d[lead].name)+TRA(" önde"," leads"):TRA("Başa baş","Neck and neck"));
+  return `<div class="rrow${mine?" mine":""}"><div class="rtop"><span class="ctag">${C.e} ${esc(cname(d.cat||"burger"))} · $${+d.budget||20}</span><span>${st}${mine?TRA(" · senin"," · yours"):(d.seed?TRA(" · örnek"," · sample"):"")}</span></div>${d.cap?`<div class="rcap">“${esc(d.cap)}”</div>`:""}
+  <div class="two">${side("a")}<div class="vsb">VS</div>${side("b")}</div>
+  ${show?`<div class="pbar"><i style="width:${pa}%;background:var(--sun)"><b>%${pa}</b></i><i style="width:${100-pa}%;background:var(--sky)"><b>%${100-pa}</b></i></div><div class="rfoot"><span>${c.a} ${TRA("oy","votes")}</span><span>${res}</span><span>${c.b} ${TRA("oy","votes")}</span></div>`:`<div class="rfoot"><span>${TRA("Oyunu ver, sonucu gör","Vote to see the result")}</span></div>`}
+  <div class="reacts">${REACT.map((r,k)=>`<button class="rb${my===r?" on":""}" data-rd="${esc(d.id)}" data-rr="${r}">${r} <b>${rc[k]}</b></button>`).join("")}</div></div>`;
+};
+renderArenaRes=function(B){
+  const all=allDuels(), cats=[...new Set(all.map(d=>d.cat||"burger"))];
+  const list=all.filter(d=>AR.cf==="all"||(d.cat||"burger")===AR.cf).sort((x,y)=>((y.by===UID)-(x.by===UID))||((x.t+DAY<=Date.now())-(y.t+DAY<=Date.now()))||(y.t-x.t));
+  const mineN=all.filter(d=>d.by===UID&&UID).length;
+  const chips=`<div class="cfil"><button class="${AR.cf==="all"?"on":""}" data-cf="all">${TRA("Hepsi","All")}</button>${cats.map(k=>`<button class="${AR.cf===k?"on":""}" data-cf="${k}">${(CATS[k]||CATS.burger).e} ${esc(cname(k))}</button>`).join("")}</div>`;
+  const cta=mineN?"":`<button class="mbtn" id="arPlay"><span class="mi">📤</span><span><b>${TRA("Sen de katıl","Join in")}</b><small>${TRA("Bir oyun oyna, sonunda “Arenaya gönder”e bas.","Play a game, then tap “Post to Arena”.")}</small></span></button>`;
+  B.innerHTML=chips+cta+(list.length?list.map(duelRow).join(""):`<div class="empty">${TRA("Bu kategoride düello yok.","No duels in this category.")}</div>`);
+  const ap=$("arPlay"); if(ap) ap.onclick=()=>{ try{ $("nPlay").click(); }catch(e){} };
+  requestAnimationFrame(fitStacks);
+};
+renderTop=function(B){
+  const W={}, now=Date.now(), my=(($("inName")&&$("inName").value)||"").trim();
+  allDuels().forEach(d=>{ const c=cnt(d.id), ended=d.t+DAY<=now; ["a","b"].forEach(k=>{ const p=d[k]; if(!p||!p.name) return; const me=isMine(d,k)||(d.by===UID&&UID&&p.name===my); const key=me?"__me":p.name; const w=W[key]||(W[key]={name:p.name,av:p.av,me,wins:0,leads:0,votes:0,duels:0}); w.duels++; w.votes+=c[k]; const o=k==="a"?"b":"a"; if(c[k]>c[o]){ if(ended) w.wins++; else w.leads++; } }); });
+  const sc=w=>w.wins*3+w.leads;
+  const all=Object.values(W).sort((a,b)=>sc(b)-sc(a)||b.votes-a.votes), rows=all.slice(0,15), mi=all.findIndex(w=>w.me);
+  const row=(w,i)=>`<div class="trow${i<3?" t"+i:""}${w.me?" me":""}"><span class="tn">${i<3?["🥇","🥈","🥉"][i]:i+1}</span>${avatarSVG(w.av,34)}<span class="tnm">${esc(w.me?TRA("Sen","You"):w.name)}</span><span class="tst"><b>${sc(w)}</b> ${TRA("puan","pts")}<br><small>${w.wins} ${TRA("galibiyet","wins")} · ${w.leads} ${TRA("önde","leading")} · ${w.votes} ${TRA("oy","votes")}</small></span></div>`;
+  B.style.overflow="auto";
+  B.innerHTML=`<div class="toph">${TRA("Arena liderleri","Arena leaders")}</div><div class="mut" style="font-size:12px;margin:-4px 2px 8px">${TRA("Biten düello galibiyeti 3 puan, süren düelloda önde olmak 1 puan.","Finished duel win = 3 pts, leading a live duel = 1 pt.")}</div>`+(rows.length?rows.map(row).join("")+(mi>=15?`<div class="tsep">⋯</div>`+row(all[mi],mi):""):`<div class="empty">${TRA("Henüz lider yok.","No leaders yet.")}</div>`)+(mi<0?`<button class="mbtn" id="arPlay2"><span class="mi">🏆</span><span><b>${TRA("Listeye gir","Get on the board")}</b><small>${TRA("Bir oyun oyna ve Arenaya gönder.","Play a game and post it to the Arena.")}</small></span></button>`:"");
+  const ap=$("arPlay2"); if(ap) ap.onclick=()=>{ try{ $("nPlay").click(); }catch(e){} };
+};
+$("arBody").addEventListener("click",e=>{ const v=e.target.closest("[data-vd2]"); if(!v) return; const d=allDuels().find(x=>x.id===v.dataset.vd2); if(d&&!myVote(d.id)){ sfx("vote"); castW(d,v.dataset.vs,1); } });
+
+/* ===== v28: bota karsi oyunlarda hakem karari ===== */
+function judgeOf(cat,p){ const s=scoreOf(cat,p); return {items:s.items,combos:s.combos,left:Math.floor(s.left/2),total:s.items+s.combos+Math.floor(s.left/2)}; }
+const _renderRes28=renderRes;
+renderRes=function(){
+  const first=prev.phase!=="end";
+  _renderRes28();
+  document.querySelectorAll(".judge").forEach(x=>x.remove());
+  if(role!=="solo"||SPORT.includes(S.cat)||S.players.length<2) return;
+  const cat=CATS[S.cat], mi=Math.max(0,myIdx()), J=S.players.map(p=>judgeOf(cat,p)), a=J[mi].total, b=J[1-mi].total, tr=LANG==="tr";
+  const win=a>b, draw=a===b;
+  if(first&&win){ STAT.w++; LSS("bbStat",STAT); }
+  $("rTitle").textContent=draw?(tr?"Berabere!":"It's a draw!"):win?(tr?"Hakeme göre kazandın!":"The judge says you win!"):(tr?"Hakeme göre bot kazandı":"The judge picks the bot");
+  const row=(l,x,y)=>`<tr><td>${l}</td><td>${x}</td><td>${y}</td></tr>`;
+  const box=document.createElement("div"); box.className="judge";
+  box.innerHTML=`<div class="jh">⚖️ ${tr?"Hakem kararı":"Judge's score"} <button class="jq" aria-label="?">?</button></div>
+  <table><tr><th></th><th>${tr?"Sen":"You"}</th><th>${esc(S.players[1-mi].name)}</th></tr>${row(tr?"Parçaların değeri":"Item value",J[mi].items,J[1-mi].items)}${row(tr?"Uyum bonusu":"Combo bonus",J[mi].combos,J[1-mi].combos)}${row(tr?"Kalan para (yarısı)":"Money left (half)",J[mi].left,J[1-mi].left)}<tr class="jt"><td>${tr?"Toplam":"Total"}</td><td>${a}</td><td>${b}</td></tr></table>
+  <div class="jn" hidden>${tr?"Her parçanın bir değeri var; birbirine uyan parçalar bonus getirir. Harcamadığın paranın yarısı da puana eklenir. Arkadaşlarla ve Arenada ise kazananı oylar belirler.":"Each item has a value; matching items give a bonus. Half of your unspent money also counts. With friends and in the Arena, votes decide the winner."}</div>`;
+  const L=$("rList"); L.parentNode.insertBefore(box,L);
+  box.querySelector(".jq").onclick=()=>{ const n=box.querySelector(".jn"); n.hidden=!n.hidden; };
 };
 
 window.__bb={worstSVG,outfitSVG,sportResult,claimName,badName,maybeReview,boxerSVG,isUnlocked,openSettings,openProfile,openLocked,showInterstitial,showRewarded,get DAILY(){return DAILY;},setLang:(l)=>{LANG=l;applyLang();refreshMenus();},buildHTMLx:(k,o)=>buildHTML(k,o,{},[]),stackHTMLx:(o)=>stackHTML(o,[]),stackGeo,share,quickMatch,flyTo,render,CATS,mkLobby,mkPlayer,beginGame,tick,act,sell,botMax,scoreOf,valueOf,get S(){return S;},get role(){return role;},get code(){return code;},get sel(){return sel;},T_OPEN,T_BID,T_SOLD};
