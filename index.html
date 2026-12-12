@@ -2701,9 +2701,11 @@ function renderRes(){
   const rx=$("bRwXp"); if(rx) rx.onclick=()=>showRewarded(()=>{ STAT.xp+=20; LSS("bbStat",STAT); paintAv(); rx.disabled=true; rx.textContent="✓ +20 XP"; });
   requestAnimationFrame(()=>{ fitStacks(); fitIcons(); });
 }
+let interBusy=false; // v30: reklam beklenirken ikinci dokunuş yeni oyunu reklamın altında başlatıyordu
 function maybeInter(cb){
+  if(interBusy) return;
   if(PREM||SESS.games<ADMOB.firstInterstitialAfter||SESS.games%ADMOB.interstitialEvery!==0||SESS.inter===SESS.games){ cb(); return; }
-  SESS.inter=SESS.games; showInterstitial(cb);
+  SESS.inter=SESS.games; interBusy=true; showInterstitial(()=>{ interBusy=false; cb(); });
 }
 
 /* --- reklam katmanlari (test) --- */
@@ -3301,7 +3303,7 @@ if(NATIVE){
   const toastN=(m)=>{ try{ const d=document.createElement("div"); d.className="ntoast"; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }catch(e){} };
   showInterstitial=function(cb){ const A=window.FlixAds; if(!A||PREM){ cb&&cb(); return; } A.showInterstitial().catch(()=>{}).finally(()=>{ cb&&cb(); }); };
   showRewarded=function(cb){ const A=window.FlixAds; if(!A){ toastN(LANG==="tr"?"Reklam şu an yok, biraz sonra dene.":"No ad right now, try again soon."); return; }
-    A.showRewarded().then(r=>{ if(r&&r.rewarded){ sfx("sold"); confetti(40,1); cb&&cb(); } else toastN(LANG==="tr"?"Reklam tamamlanmadı, ödül verilmedi.":"Ad not finished, no reward."); }).catch(()=>toastN(LANG==="tr"?"Reklam şu an yok, biraz sonra dene.":"No ad right now, try again soon.")); };
+    A.showRewarded(5000).then(r=>{ if(r==="rewarded"){ sfx("sold"); confetti(40,1); cb&&cb(); } else if(r==="unavailable") toastN(LANG==="tr"?"Reklam şu an yok, biraz sonra dene.":"No ad right now, try again soon."); else toastN(LANG==="tr"?"Reklam tamamlanmadı, ödül verilmedi.":"Ad not finished, no reward."); }).catch(()=>toastN(LANG==="tr"?"Reklam şu an yok, biraz sonra dene.":"No ad right now, try again soon.")); };
   bannerHTML=function(){ return ""; };
   const price=()=>{ const n=window.FlixNative; return (n&&n.price(PREM_ID))||"…"; };
   const doRestore=async(el)=>{ const n=window.FlixNative; if(!n){ el.textContent="—"; return; } try{ const got=await n.restore(); if(got.includes(PREM_ID)) window.__flixGrant(PREM_ID); if(got.includes("bb_style")) window.__flixGrant("bb_style"); el.textContent=PREM?"✓ Premium":(LANG==="tr"?"Geri yüklenecek satın alma yok":"Nothing to restore"); }catch(e){ el.textContent=LANG==="tr"?"Mağazaya ulaşılamadı":"Store unavailable"; } };
