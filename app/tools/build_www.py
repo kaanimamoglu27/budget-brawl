@@ -5,7 +5,7 @@ import re, sys, shutil, pathlib
 app = pathlib.Path(__file__).resolve().parent.parent
 root = app.parent
 s = (root / 'index.html').read_text(encoding='utf-8')
-tags = '<script src="ads-config.js"></script>\n<script src="ads.js"></script>\n<script src="native-bridge.js"></script>\n<script src="flix-privacy.js"></script>\n'
+tags = '<script src="flix-net.js"></script>\n<script src="ads-config.js"></script>\n<script src="ads.js"></script>\n<script src="native-bridge.js"></script>\n<script src="flix-privacy.js"></script>\n'
 if '</head>' not in s: sys.exit('no </head> in game file')
 s = s.replace('</head>', tags + '</head>', 1)
 left = re.findall(r'(?:src|href)="(https?://[^"]+)"', s) + re.findall(r'url\((https?://[^)]+)\)', s)
