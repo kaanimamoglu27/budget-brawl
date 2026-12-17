@@ -20,4 +20,5 @@ App Store Connect'i doldurmak: `asc-setup.yml` (bundle id, metinler, ekran gör�
 - Rıza (UMP) → izleme izni (ATT) → AdMob sırası `ads.js` içinde.
 
 ## Bilinen sınır
-Online eşleşme ve Arena'nın ortak veritabanı şu an Claude artifact çalışma ortamında. Uygulamada sunucu bağlanana kadar online eşleşme 10 sn sonra bota düşer, Arena cihazdaki günlük düellolarla çalışır. Mağaza yayınından önce bir arka uç (ör. Supabase/Firebase) bağlanmalı.
+Uygulamada online eşleşme, kodlu oda ve Arena, Flix'in ortak sunucusunda çalışır (`flix-kick-up` deposu, `server/src/budgetwars.js`; istemci `app/www/flix-net.js`). 10 sn içinde rakip çıkmazsa bota geçer. Rakip ayrılırsa oyun botla sürer. Sunucu ücretsiz planda 15 dk boş kalınca uyur: ilk oyuncu bekleyebilir, Arena kayıtları silinir; telefonlar kendi düello ve oylarını (son 24 saat) geri yükler, başkalarının oyları onlar oyunu açana kadar eksik görünür. Mağaza yayınında Starter plan ve kalıcı disk (`NET_DATA_FILE`) önerilir.
+Mağaza gizlilik formunda belirt: anonim oyuncu kimliği, oyuncu adı, Arena'ya gönderilen başlık ve düellolar, oylar (reklam için değil, oyunun çalışması için).
