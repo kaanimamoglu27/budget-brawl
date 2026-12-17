@@ -11,7 +11,7 @@ window.FLIX_ADS_CONFIG = {
   },
   bannerEnabled: false,
   requestTracking: true,
-  maxAdContentRating: 'ParentalGuidance',
+  maxAdContentRating: 'General',
   tagForChildDirectedTreatment: false,
   tagForUnderAgeOfConsent: false,
   testDevices: []

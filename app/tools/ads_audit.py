@@ -104,7 +104,7 @@ m_cons = sorted(p['productId'] for p in meta['iaps'] if p.get('type') == 'CONSUM
 m_non = sorted(p['productId'] for p in meta['iaps'] if p.get('type') == 'NON_CONSUMABLE')
 check(sorted(cons) == m_cons and sorted(noncons) == m_non, 'IAP kimlikleri: native-bridge.js = metadata.json',
       'tüketilebilir %s, tüketilemez %s' % (', '.join(sorted(cons)), ', '.join(noncons)) if sorted(cons) == m_cons and sorted(noncons) == m_non else 'bridge %s / %s, metadata %s / %s' % (cons, noncons, m_cons, m_non))
-in_game = sorted(set(re.findall(r'\b(bb_premium)\b', game)))
+in_game = sorted(set(re.findall(r'\b(bb_premium|bb_style)\b', game)))
 check(in_game == sorted(m_cons + m_non), 'IAP kimlikleri oyunda (PRODUCTS) tanımlı', ', '.join(x for x in m_cons + m_non if x not in in_game) or '%d ürün' % len(in_game))
 check('return NON_CONSUMABLE.filter(id => realOwned(id));' in bridge, 'Geri yükleme yalnızca tüketilemez ürünü (Premium) verir')
 check("startsWith('virtual.')" in bridge and 'if (deliver(t)) t.verify();' in bridge, 'realOwned (virtual.* sayılmaz) ve önce teslim, sonra finish')
