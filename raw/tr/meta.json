@@ -1,0 +1,41 @@
+{
+ "lang": "tr",
+ "scenes": {
+  "1": {
+   "screen": "s-game",
+   "phase": "auction",
+   "idx": 4
+  },
+  "2": {
+   "screen": "s-res",
+   "phase": "end",
+   "idx": 8
+  },
+  "3": {
+   "screen": "s-arena",
+   "phase": null,
+   "idx": null
+  },
+  "4": {
+   "screen": "s-res",
+   "phase": "end",
+   "idx": 7
+  },
+  "5": {
+   "screen": "s-game",
+   "phase": "sold",
+   "idx": 5
+  },
+  "6": {
+   "screen": "s-game",
+   "phase": "auction",
+   "idx": 2
+  },
+  "7": {
+   "screen": "s-menu",
+   "phase": null,
+   "idx": null
+  }
+ },
+ "games": 34
+}
