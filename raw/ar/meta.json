@@ -1,0 +1,91 @@
+{
+ "lang": "ar",
+ "scenes": {
+  "1": {
+   "screen": "s-game",
+   "phase": "auction",
+   "idx": 4
+  },
+  "2": {
+   "screen": "s-res",
+   "phase": "end",
+   "idx": 9
+  },
+  "3": {
+   "screen": "s-arena",
+   "phase": null,
+   "idx": null
+  },
+  "4": {
+   "screen": "s-res",
+   "phase": "end",
+   "idx": 7
+  },
+  "5": {
+   "screen": "s-game",
+   "phase": "sold",
+   "idx": 5
+  },
+  "6": {
+   "screen": "s-game",
+   "phase": "auction",
+   "idx": 2
+  },
+  "7": {
+   "screen": "s-menu",
+   "phase": null,
+   "idx": null
+  }
+ },
+ "games": 34,
+ "tree": [
+  {
+   "id": "food",
+   "n": "طعام",
+   "games": 6,
+   "soon": 0
+  },
+  {
+   "id": "sport",
+   "n": "رياضة",
+   "games": 3,
+   "soon": 0
+  },
+  {
+   "id": "worst",
+   "n": "الأقل سوءًا",
+   "games": 3,
+   "soon": 0
+  },
+  {
+   "id": "vs",
+   "n": "من يصمد؟",
+   "games": 5,
+   "soon": 0
+  },
+  {
+   "id": "fantasy",
+   "n": "أبطال وخيال",
+   "games": 4,
+   "soon": 0
+  },
+  {
+   "id": "animals",
+   "n": "حيوانات",
+   "games": 4,
+   "soon": 0
+  },
+  {
+   "id": "home",
+   "n": "الحياة والأناقة",
+   "games": 5,
+   "soon": 0
+  },
+  {
+   "id": "auto",
+   "n": "سيارات وسفر",
+   "games": 4,
+   "soon": 0
+  }
+ ]
+}

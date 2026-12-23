@@ -9,7 +9,7 @@
   "2": {
    "screen": "s-res",
    "phase": "end",
-   "idx": 8
+   "idx": 9
   },
   "3": {
    "screen": "s-arena",
@@ -37,5 +37,55 @@
    "idx": null
   }
  },
- "games": 34
+ "games": 34,
+ "tree": [
+  {
+   "id": "food",
+   "n": "Yemek",
+   "games": 6,
+   "soon": 0
+  },
+  {
+   "id": "sport",
+   "n": "Spor",
+   "games": 3,
+   "soon": 0
+  },
+  {
+   "id": "worst",
+   "n": "Kötünün iyisi",
+   "games": 3,
+   "soon": 0
+  },
+  {
+   "id": "vs",
+   "n": "Kim dayanır?",
+   "games": 5,
+   "soon": 0
+  },
+  {
+   "id": "fantasy",
+   "n": "Kahraman ve fantastik",
+   "games": 4,
+   "soon": 0
+  },
+  {
+   "id": "animals",
+   "n": "Hayvanlar",
+   "games": 4,
+   "soon": 0
+  },
+  {
+   "id": "home",
+   "n": "Yaşam ve stil",
+   "games": 5,
+   "soon": 0
+  },
+  {
+   "id": "auto",
+   "n": "Araç ve seyahat",
+   "games": 4,
+   "soon": 0
+  }
+ ]
 }

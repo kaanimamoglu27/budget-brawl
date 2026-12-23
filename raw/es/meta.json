@@ -1,0 +1,91 @@
+{
+ "lang": "es",
+ "scenes": {
+  "1": {
+   "screen": "s-game",
+   "phase": "auction",
+   "idx": 4
+  },
+  "2": {
+   "screen": "s-res",
+   "phase": "end",
+   "idx": 9
+  },
+  "3": {
+   "screen": "s-arena",
+   "phase": null,
+   "idx": null
+  },
+  "4": {
+   "screen": "s-res",
+   "phase": "end",
+   "idx": 7
+  },
+  "5": {
+   "screen": "s-game",
+   "phase": "sold",
+   "idx": 5
+  },
+  "6": {
+   "screen": "s-game",
+   "phase": "auction",
+   "idx": 2
+  },
+  "7": {
+   "screen": "s-menu",
+   "phase": null,
+   "idx": null
+  }
+ },
+ "games": 34,
+ "tree": [
+  {
+   "id": "food",
+   "n": "Comida",
+   "games": 6,
+   "soon": 0
+  },
+  {
+   "id": "sport",
+   "n": "Deportes",
+   "games": 3,
+   "soon": 0
+  },
+  {
+   "id": "worst",
+   "n": "El menos malo",
+   "games": 3,
+   "soon": 0
+  },
+  {
+   "id": "vs",
+   "n": "¿Quién resiste?",
+   "games": 5,
+   "soon": 0
+  },
+  {
+   "id": "fantasy",
+   "n": "Héroes y fantasía",
+   "games": 4,
+   "soon": 0
+  },
+  {
+   "id": "animals",
+   "n": "Animales",
+   "games": 4,
+   "soon": 0
+  },
+  {
+   "id": "home",
+   "n": "Vida y estilo",
+   "games": 5,
+   "soon": 0
+  },
+  {
+   "id": "auto",
+   "n": "Coches y viajes",
+   "games": 4,
+   "soon": 0
+  }
+ ]
+}

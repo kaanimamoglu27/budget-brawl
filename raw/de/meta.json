@@ -1,0 +1,91 @@
+{
+ "lang": "de",
+ "scenes": {
+  "1": {
+   "screen": "s-game",
+   "phase": "auction",
+   "idx": 4
+  },
+  "2": {
+   "screen": "s-res",
+   "phase": "end",
+   "idx": 9
+  },
+  "3": {
+   "screen": "s-arena",
+   "phase": null,
+   "idx": null
+  },
+  "4": {
+   "screen": "s-res",
+   "phase": "end",
+   "idx": 7
+  },
+  "5": {
+   "screen": "s-game",
+   "phase": "sold",
+   "idx": 5
+  },
+  "6": {
+   "screen": "s-game",
+   "phase": "auction",
+   "idx": 2
+  },
+  "7": {
+   "screen": "s-menu",
+   "phase": null,
+   "idx": null
+  }
+ },
+ "games": 34,
+ "tree": [
+  {
+   "id": "food",
+   "n": "Essen",
+   "games": 6,
+   "soon": 0
+  },
+  {
+   "id": "sport",
+   "n": "Sport",
+   "games": 3,
+   "soon": 0
+  },
+  {
+   "id": "worst",
+   "n": "Das kleinste Übel",
+   "games": 3,
+   "soon": 0
+  },
+  {
+   "id": "vs",
+   "n": "Wer hält stand?",
+   "games": 5,
+   "soon": 0
+  },
+  {
+   "id": "fantasy",
+   "n": "Helden & Fantasy",
+   "games": 4,
+   "soon": 0
+  },
+  {
+   "id": "animals",
+   "n": "Tiere",
+   "games": 4,
+   "soon": 0
+  },
+  {
+   "id": "home",
+   "n": "Leben & Stil",
+   "games": 5,
+   "soon": 0
+  },
+  {
+   "id": "auto",
+   "n": "Auto & Reisen",
+   "games": 4,
+   "soon": 0
+  }
+ ]
+}
