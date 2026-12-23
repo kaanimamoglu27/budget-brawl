@@ -72,7 +72,7 @@ async function shoot(lang) {
             if (S.phase === 'end' && sc.stopIdx == null) { clearInterval(iv); clearInterval(loopId); loopId = 0; render(); window.__done = true; }
           }, 50);
         }, { sc });
-        for (let i = 0; i < 120; i++) { await page.clock.runFor(1500); if (await page.evaluate(() => window.__done)) break; }
+        for (let i = 0; i < 80; i++) { await page.clock.runFor(1500); const st = await page.evaluate(() => ({ d: window.__done, ph: S && S.phase, idx: S && S.idx })); if (i % 10 === 0) console.log('  ..', lang, sc.id, i, JSON.stringify(st)); if (st.d) break; }
         await page.clock.runFor(sc.kind === 'end' ? 4000 : 600);
       } else if (sc.kind === 'arena') {
         await page.evaluate(() => { leave(); show('s-arena'); setNav && setNav('nArena'); AR.tab = 'vote'; renderArena(); });
@@ -94,4 +94,4 @@ async function shoot(lang) {
   await browser.close();
 }
 
-(async () => { for (const l of LANGS) await shoot(l); })().catch(e => { console.error(e); process.exit(1); });
+(async () => { for (const l of LANGS) { const t0 = Date.now(); await Promise.race([shoot(l), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout ' + l)), 240000))]).catch(e => console.log('LANGFAIL', e.message)); console.log('lang', l, (Date.now() - t0) / 1000, 's'); } process.exit(0); })().catch(e => { console.error(e); process.exit(1); });

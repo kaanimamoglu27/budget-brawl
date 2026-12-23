@@ -3,6 +3,9 @@ on:
   push:
     branches: ['magaza-gorselleri']
   workflow_dispatch:
+    inputs:
+      langs:
+        default: 'tr,en,ar,fr,de,es'
 permissions:
   contents: write
 jobs:
@@ -16,7 +19,7 @@ jobs:
       - name: Playwright
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i -s playwright@1.63.0 && (npx playwright install chromium || echo "no bundled chromium, using system chrome")
       - name: Shoot
-        run: NODE_PATH=/tmp/pw/node_modules node tools/store_shots.js /tmp/shots
+        run: NODE_PATH=/tmp/pw/node_modules LANGS=${{ github.event.inputs.langs || 'tr' }} timeout 1200 node tools/store_shots.js /tmp/shots
       - name: Commit raw shots
         run: |
           git config user.name "github-actions[bot]"
