@@ -12,7 +12,7 @@ const URL = 'file://' + path.join(ROOT, 'index.html');
 
 const SCENES = [
   { id: 1, kind: 'auction', cat: 'burger', stopIdx: 4, seed: 11 },
-  { id: 2, kind: 'end', cat: 'burger', seed: 11 },
+  { id: 2, kind: 'end', cat: 'burger', seed: 23 },
   { id: 3, kind: 'arena' },
   { id: 4, kind: 'end', cat: 'basketball', seed: 7 },
   { id: 5, kind: 'auction', cat: 'w_tatil', stopIdx: 5, seed: 5 },
@@ -90,6 +90,7 @@ async function shoot(lang) {
     } catch (e) { console.log('FAIL', lang, sc.id, e.message); }
   }
   meta.games = await page.evaluate(() => (typeof PLAYC !== 'undefined' ? PLAYC.length : null));
+  meta.tree = await page.evaluate(() => TREE.map(g => ({ id: g.id, n: g.n, games: g.games.length, soon: (g.soon || []).length })));
   fs.writeFileSync(path.join(OUT, lang, 'meta.json'), JSON.stringify(meta, null, 1));
   await browser.close();
 }
