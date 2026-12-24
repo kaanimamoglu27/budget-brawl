@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Budget Wars: only the store listing in App Store Connect (no declarations, no prices, no release settings).
+"""Budget Wars: the store listing and the two in-app purchase drafts in App Store Connect (no declarations, no app price, no release settings).
   python3 app/tools/asc_listing.py dump   -> prints what App Store Connect holds now (changes nothing)
   python3 app/tools/asc_listing.py write  -> name/subtitle, version texts, 6.9" screenshots, review notes for every locale
 Uses the same ASC_* environment variables as asc_setup.py. Never submits for review."""
@@ -33,6 +33,12 @@ def dump(app):
     except A.ApiError as e: A.note('İnceleme notu', 'yok (%s)' % str(e)[:80])
     ip = A.get('/v1/apps/%s/inAppPurchasesV2?limit=50' % app['id'])['data']
     A.note('Satın almalar', ' ; '.join('%s=%s' % (x['attributes']['productId'], x['attributes']['state']) for x in ip) or 'yok')
+    for x in ip:
+        try:
+            locs = A.get('/v2/inAppPurchases/%s/inAppPurchaseLocalizations' % x['id'])['data']
+            rs = A.get('/v2/inAppPurchases/%s/appStoreReviewScreenshot' % x['id']).get('data')
+            A.note('Satın alma %s' % x['attributes']['productId'], 'diller: %s | inceleme görseli: %s' % (', '.join(l['attributes']['locale'] for l in locs), (rs or {}).get('attributes', {}).get('fileName')))
+        except A.ApiError as e: A.note('Satın alma %s' % x['attributes']['productId'], str(e)[:120])
 
 
 def write(app):
@@ -65,6 +71,7 @@ def write(app):
         else: A.post('/v1/appStoreReviewDetails', {'data': {'type': 'appStoreReviewDetails', 'attributes': {'notes': notes, 'demoAccountRequired': False}, 'relationships': {'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': v['id']}}}}})
         A.note('İnceleme notu', 'güncellendi')
     except A.ApiError as e: A.warn('İnceleme notu', e)
+    A.iaps(app)   # satın alma ürünleri: taslak, yerelleştirme, fiyat, ülke, inceleme görseli (incelemeye göndermez)
 
 
 app = A.find_app()
