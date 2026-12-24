@@ -20,7 +20,7 @@ const SCENES_ALL = [
   { id: 6, kind: 'auction', cat: 'vs_titan', stopIdx: 2, seed: 3 },
   { id: 7, kind: 'menu' },
   { id: 8, kind: 'eval', js: "leave(); setNav && setNav('nPlay'); openPremium()" },
-  { id: 9, kind: 'eval', js: "leave(); setNav && setNav('nPlay'); openStyle()" },
+  { id: 9, kind: 'eval', js: "leave(); setNav && setNav('nPlay'); openStyle(); document.querySelectorAll('#ovBox *').forEach(e => { if (e.children.length === 0 && /Web s\\u00fcr\\u00fcm\\u00fcnde/.test(e.textContent)) e.style.display = 'none'; })" },
 ];
 const SCENES = ONLY_SCENES.length ? SCENES_ALL.filter(s => ONLY_SCENES.includes(s.id)) : SCENES_ALL;
 
