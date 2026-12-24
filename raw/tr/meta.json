@@ -1,11 +1,6 @@
 {
  "lang": "tr",
  "scenes": {
-  "8": {
-   "screen": "s-menu",
-   "phase": null,
-   "idx": null
-  },
   "9": {
    "screen": "s-menu",
    "phase": null,
