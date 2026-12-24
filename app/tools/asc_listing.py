@@ -40,6 +40,8 @@ def write(app):
     have = {l['attributes']['locale']: l for l in A.get('/v1/appInfos/%s/appInfoLocalizations' % info['id'])['data']}
     for loc, d in M['localizations'].items():
         attrs = {'name': d['name'], 'subtitle': d['subtitle'], 'privacyPolicyUrl': M['urls']['privacy']}
+        if loc in have and have[loc]['attributes'].get('name'):
+            attrs['name'] = have[loc]['attributes']['name']   # App Store Connect'te zaten olan adı koru
         try:
             if loc in have: A.patch('/v1/appInfoLocalizations/%s' % have[loc]['id'], {'data': {'type': 'appInfoLocalizations', 'id': have[loc]['id'], 'attributes': attrs}})
             else: A.post('/v1/appInfoLocalizations', {'data': {'type': 'appInfoLocalizations', 'attributes': dict(attrs, locale=loc), 'relationships': {'appInfo': {'data': {'type': 'appInfos', 'id': info['id']}}}}})
