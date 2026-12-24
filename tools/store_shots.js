@@ -10,7 +10,8 @@ const LANGS = (process.env.LANGS || 'tr,en,ar,fr,de,es').split(',');
 const ROOT = path.resolve(__dirname, '..');
 const URL = 'file://' + path.join(ROOT, 'index.html');
 
-const SCENES = [
+const ONLY_SCENES = (process.env.SCENES || '').split(',').filter(Boolean).map(Number);
+const SCENES_ALL = [
   { id: 1, kind: 'auction', cat: 'burger', stopIdx: 4, seed: 11 },
   { id: 2, kind: 'end', cat: 'burger', seed: 23 },
   { id: 3, kind: 'arena' },
@@ -18,7 +19,10 @@ const SCENES = [
   { id: 5, kind: 'auction', cat: 'w_tatil', stopIdx: 5, seed: 5 },
   { id: 6, kind: 'auction', cat: 'vs_titan', stopIdx: 2, seed: 3 },
   { id: 7, kind: 'menu' },
+  { id: 8, kind: 'eval', js: "leave(); setNav && setNav('nPlay'); openPremium()" },
+  { id: 9, kind: 'eval', js: "leave(); setNav && setNav('nPlay'); openStyle()" },
 ];
+const SCENES = ONLY_SCENES.length ? SCENES_ALL.filter(s => ONLY_SCENES.includes(s.id)) : SCENES_ALL;
 
 async function shoot(lang) {
   let browser;
@@ -76,6 +80,9 @@ async function shoot(lang) {
         await page.clock.runFor(sc.kind === 'end' ? 4000 : 600);
       } else if (sc.kind === 'arena') {
         await page.evaluate(() => { leave(); show('s-arena'); setNav && setNav('nArena'); AR.tab = 'vote'; renderArena(); });
+        await page.clock.runFor(1500);
+      } else if (sc.kind === 'eval') {
+        await page.evaluate(js => { try { (0, eval)(js); } catch (e) { console.log('evalerr', e.message); } }, sc.js);
         await page.clock.runFor(1500);
       } else if (sc.kind === 'menu') {
         await page.evaluate(() => { leave(); setNav && setNav('nPlay'); });

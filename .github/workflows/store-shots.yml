@@ -6,6 +6,8 @@ on:
     inputs:
       langs:
         default: 'tr,en,ar,fr,de,es'
+      scenes:
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -19,12 +21,12 @@ jobs:
       - name: Playwright
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i -s playwright@1.63.0 && (npx playwright install chromium || echo "no bundled chromium, using system chrome")
       - name: Shoot
-        run: NODE_PATH=/tmp/pw/node_modules LANGS=${{ github.event.inputs.langs || 'tr' }} timeout 1200 node tools/store_shots.js /tmp/shots
+        run: NODE_PATH=/tmp/pw/node_modules LANGS=${{ github.event.inputs.langs || 'tr' }} SCENES=${{ github.event.inputs.scenes }} timeout 1200 node tools/store_shots.js /tmp/shots
       - name: Commit raw shots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin magaza-gorselleri-ham || true
           git worktree add -B magaza-gorselleri-ham /tmp/ham origin/magaza-gorselleri-ham 2>/dev/null || (git worktree add --orphan -b magaza-gorselleri-ham /tmp/ham)
-          rm -rf /tmp/ham/raw && mkdir -p /tmp/ham/raw && cp -r /tmp/shots/* /tmp/ham/raw/
+          mkdir -p /tmp/ham/raw && cp -r /tmp/shots/* /tmp/ham/raw/
           cd /tmp/ham && git add -A raw && git commit -m "Ham mağaza çekimleri ($GITHUB_SHA)" && git push -f origin magaza-gorselleri-ham
